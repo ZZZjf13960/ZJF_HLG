@@ -1,0 +1,82 @@
+2026-07-10 09:54:30,234 INFO onetail baseline=(-0.2, 0.0) sfreq=200.0 window=(-0.2,2.5) n_perm=5000 tails=(1, -1)
+2026-07-10 09:56:34,567 INFO MDD kept 48
+2026-07-10 09:58:17,952 INFO HC kept 40
+2026-07-10 09:58:21,744 INFO === tail=1 → F:\ZJF_HLG\results\expectation\erp\tail_pos ===
+2026-07-10 10:02:04,556 INFO onetail baseline=(-0.2, 0.0) sfreq=200.0 window=(-0.2,2.5) n_perm=5000 tails=(1, -1)
+2026-07-10 10:04:21,225 INFO MDD kept 48
+2026-07-10 10:06:28,437 INFO HC kept 40
+2026-07-10 10:06:33,025 INFO === tail=1 → F:\ZJF_HLG\results\expectation\erp\tail_pos ===
+2026-07-10 10:06:33,029 INFO 1samp MDD pos-neg tail=1 n=48
+2026-07-10 10:06:44,023 INFO MDD pos_vs_neg: 36 clusters, 0 p<0.05
+2026-07-10 10:06:44,025 INFO 1samp HC pos-neg tail=1 n=40
+2026-07-10 10:06:50,346 INFO HC pos_vs_neg: 16 clusters, 0 p<0.05
+2026-07-10 10:06:50,353 INFO 1samp valence main tail=1 n=88
+2026-07-10 10:06:58,885 INFO valence_main: 77 clusters, 0 p<0.05
+2026-07-10 10:06:58,892 INFO indep group main MDD vs HC tail=1
+2026-07-10 10:07:11,291 INFO group_main: 39 clusters, 1 p<0.05
+2026-07-10 10:07:11,296 INFO indep interaction tail=1
+2026-07-10 10:07:23,952 INFO interaction: 60 clusters, 0 p<0.05
+2026-07-10 10:07:23,956 INFO === tail=-1 → F:\ZJF_HLG\results\expectation\erp\tail_neg ===
+2026-07-10 10:07:23,960 INFO 1samp MDD pos-neg tail=-1 n=48
+2026-07-10 10:07:30,022 INFO MDD pos_vs_neg: 12 clusters, 0 p<0.05
+2026-07-10 10:07:30,025 INFO 1samp HC pos-neg tail=-1 n=40
+2026-07-10 10:07:35,828 INFO HC pos_vs_neg: 41 clusters, 0 p<0.05
+2026-07-10 10:07:35,839 INFO 1samp valence main tail=-1 n=88
+2026-07-10 10:07:44,275 INFO valence_main: 6 clusters, 0 p<0.05
+2026-07-10 10:07:44,286 INFO indep group main MDD vs HC tail=-1
+2026-07-10 10:07:44,330 INFO group_main: 0 clusters, 0 p<0.05
+2026-07-10 10:07:44,336 INFO indep interaction tail=-1
+2026-07-10 10:07:44,382 INFO interaction: 0 clusters, 0 p<0.05
+2026-07-10 10:07:44,385 INFO done
+2026-07-10 10:19:13,220 INFO onetail baseline=(-0.2, 0.0) sfreq=200.0 window=(-0.2,2.5) n_perm=5000 tails=(1, -1)
+2026-07-10 10:21:14,967 INFO MDD kept 48
+2026-07-10 10:22:57,805 INFO HC kept 40
+2026-07-10 10:23:01,451 INFO === tail=1 → F:\ZJF_HLG\results\expectation\erp\tail_pos ===
+2026-07-10 10:23:01,456 INFO 1samp MDD pos-neg tail=1 n=48
+2026-07-10 10:23:10,606 INFO MDD pos_vs_neg: 49 clusters, 0 p<0.05
+2026-07-10 10:23:10,608 INFO 1samp HC pos-neg tail=1 n=40
+2026-07-10 10:23:15,632 INFO HC pos_vs_neg: 7 clusters, 0 p<0.05
+2026-07-10 10:23:15,642 INFO 1samp valence main tail=1 n=88
+2026-07-10 10:23:22,980 INFO valence_main: 14 clusters, 0 p<0.05
+2026-07-10 10:23:22,992 INFO indep group main MDD vs HC tail=1
+2026-07-10 10:23:34,193 INFO group_main: 37 clusters, 1 p<0.05
+2026-07-10 10:23:34,199 INFO indep interaction tail=1
+2026-07-10 10:23:45,782 INFO interaction: 67 clusters, 0 p<0.05
+2026-07-10 10:23:45,785 INFO === tail=-1 → F:\ZJF_HLG\results\expectation\erp\tail_neg ===
+2026-07-10 10:23:45,790 INFO 1samp MDD pos-neg tail=-1 n=48
+2026-07-10 10:23:50,851 INFO MDD pos_vs_neg: 3 clusters, 0 p<0.05
+2026-07-10 10:23:50,856 INFO 1samp HC pos-neg tail=-1 n=40
+2026-07-10 10:23:55,604 INFO HC pos_vs_neg: 21 clusters, 0 p<0.05
+2026-07-10 10:23:55,616 INFO 1samp valence main tail=-1 n=88
+2026-07-10 10:24:03,056 INFO valence_main: 9 clusters, 0 p<0.05
+2026-07-10 10:24:03,068 INFO indep group main MDD vs HC tail=-1
+2026-07-10 10:24:03,116 INFO group_main: 0 clusters, 0 p<0.05
+2026-07-10 10:24:03,120 INFO indep interaction tail=-1
+2026-07-10 10:24:03,170 INFO interaction: 0 clusters, 0 p<0.05
+2026-07-10 10:24:03,173 INFO done
+2026-07-10 10:30:25,520 INFO onetail baseline=(-0.2, 0.0) sfreq=200.0 window=(-0.2,2.5) n_perm=5000 tails=(1, -1)
+2026-07-10 10:32:39,493 INFO MDD kept 48
+2026-07-10 10:34:34,546 INFO HC kept 40
+2026-07-10 10:34:36,424 INFO === tail=1 → F:\ZJF_HLG\results\expectation\erp\tail_pos ===
+2026-07-10 10:34:36,430 INFO 1samp MDD pos-neg tail=1 n=48
+2026-07-10 10:36:30,803 INFO MDD pos_vs_neg: 49 clusters, 0 p<0.05
+2026-07-10 10:36:30,808 INFO 1samp HC pos-neg tail=1 n=40
+2026-07-10 10:36:39,213 INFO HC pos_vs_neg: 7 clusters, 0 p<0.05
+2026-07-10 10:36:39,224 INFO 1samp valence main tail=1 n=88
+2026-07-10 10:36:50,248 INFO valence_main: 14 clusters, 0 p<0.05
+2026-07-10 10:36:50,257 INFO indep group main MDD vs HC tail=1
+2026-07-10 10:37:09,221 INFO group_main: 37 clusters, 1 p<0.05
+2026-07-10 10:37:09,225 INFO indep interaction tail=1
+2026-07-10 10:37:28,626 INFO interaction: 67 clusters, 0 p<0.05
+2026-07-10 10:37:28,630 INFO === tail=-1 → F:\ZJF_HLG\results\expectation\erp\tail_neg ===
+2026-07-10 10:37:28,634 INFO 1samp MDD pos-neg tail=-1 n=48
+2026-07-10 10:37:37,611 INFO MDD pos_vs_neg: 3 clusters, 0 p<0.05
+2026-07-10 10:37:37,615 INFO 1samp HC pos-neg tail=-1 n=40
+2026-07-10 10:37:46,445 INFO HC pos_vs_neg: 21 clusters, 0 p<0.05
+2026-07-10 10:37:46,456 INFO 1samp valence main tail=-1 n=88
+2026-07-10 10:37:57,567 INFO valence_main: 9 clusters, 0 p<0.05
+2026-07-10 10:37:57,576 INFO indep group main MDD vs HC tail=-1
+2026-07-10 10:37:57,635 INFO group_main: 0 clusters, 0 p<0.05
+2026-07-10 10:37:57,640 INFO indep interaction tail=-1
+2026-07-10 10:37:57,723 INFO interaction: 0 clusters, 0 p<0.05
+2026-07-10 10:37:57,727 INFO done

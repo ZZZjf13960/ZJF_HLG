@@ -1,0 +1,21 @@
+# Dotfiles / hidden (keep .gitignore tracked)
+.*
+!.gitignore
+
+# Analysis outputs
+results/
+figures/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editor noise
+Thumbs.db
+Desktop.ini

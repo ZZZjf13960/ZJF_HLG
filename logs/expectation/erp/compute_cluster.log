@@ -1,0 +1,138 @@
+2026-07-09 14:55:54,504 INFO params baseline=(-0.5, 0.0) sfreq=250.0 window=(0.0,1.0) n_perm=50 quick=True
+2026-07-09 14:55:54,504 INFO MDD: 2 files
+2026-07-09 14:55:58,331 INFO MDD kept 2 subjects
+2026-07-09 14:55:58,331 INFO HC: 2 files
+2026-07-09 14:56:02,018 INFO HC kept 2 subjects
+2026-07-09 14:56:02,063 INFO cluster 1samp MDD pos-neg n=2
+2026-07-09 14:56:02,594 INFO MDD pos_vs_neg: 166 clusters, 0 p<0.05
+2026-07-09 14:56:02,594 INFO cluster 1samp HC pos-neg n=2
+2026-07-09 14:56:02,662 INFO HC pos_vs_neg: 80 clusters, 0 p<0.05
+2026-07-09 14:56:02,662 INFO cluster indep interaction (pos-neg) MDD vs HC
+2026-07-09 14:56:02,956 INFO interaction: 49 clusters, 0 p<0.05
+2026-07-09 14:56:02,956 INFO done → F:\ZJF_HLG\results\expectation\erp
+2026-07-09 15:13:25,311 INFO params baseline=(-0.5, 0.0) sfreq=250.0 window=(0.0,2.5) n_perm=1024 quick=False
+2026-07-09 15:13:25,313 INFO MDD: 48 files
+2026-07-09 15:15:39,806 INFO MDD kept 48 subjects
+2026-07-09 15:15:39,807 INFO HC: 40 files
+2026-07-09 15:17:43,698 INFO HC kept 40 subjects
+2026-07-09 15:22:22,061 INFO adjacency from MDD001.set shape=(60, 60) nnz=380
+2026-07-09 15:22:23,756 INFO cluster 1samp MDD pos-neg n=48
+2026-07-09 15:22:34,025 INFO MDD pos_vs_neg: 31 clusters, 0 p<0.05
+2026-07-09 15:22:34,029 INFO cluster 1samp HC pos-neg n=40
+2026-07-09 15:22:38,129 INFO HC pos_vs_neg: 17 clusters, 0 p<0.05
+2026-07-09 15:22:40,307 INFO cluster indep interaction (pos-neg) MDD vs HC
+2026-07-09 15:22:46,266 INFO interaction: 44 clusters, 0 p<0.05
+2026-07-09 15:22:46,266 INFO done → F:\ZJF_HLG\results\expectation\erp
+2026-07-09 15:25:58,637 INFO params baseline=(-0.5, 0.0) sfreq=250.0 window=(0.0,2.5) n_perm=5000 quick=False
+2026-07-09 15:25:58,638 INFO MDD: 48 files
+2026-07-09 15:30:25,568 INFO params baseline=(-0.5, 0.0) sfreq=250.0 window=(0.0,2.5) n_perm=5000 quick=False
+2026-07-09 15:30:25,569 INFO MDD: 48 files
+2026-07-09 15:31:03,237 INFO MDD kept 48 subjects
+2026-07-09 15:31:03,238 INFO HC: 40 files
+2026-07-09 15:31:34,960 INFO HC kept 40 subjects
+2026-07-09 15:31:35,361 INFO adjacency from MDD001.set shape=(60, 60) nnz=380
+2026-07-09 15:31:37,210 INFO cluster 1samp MDD pos-neg n=48
+2026-07-09 15:31:49,751 INFO MDD pos_vs_neg: 31 clusters, 0 p<0.05
+2026-07-09 15:31:49,754 INFO cluster 1samp HC pos-neg n=40
+2026-07-09 15:32:00,890 INFO HC pos_vs_neg: 17 clusters, 0 p<0.05
+2026-07-09 15:32:00,904 INFO cluster indep group main effect MDD vs HC
+2026-07-09 15:32:18,113 INFO group_main: 21 clusters, 1 p<0.05
+2026-07-09 15:32:18,119 INFO cluster indep interaction (pos-neg) MDD vs HC
+2026-07-09 15:32:40,992 INFO interaction: 44 clusters, 0 p<0.05
+2026-07-09 15:32:40,993 INFO done → F:\ZJF_HLG\results\expectation\erp
+2026-07-09 16:00:04,681 INFO params baseline=(-0.2, 0.0) sfreq=250.0 window=(-0.2,2.5) n_perm=5000 quick=False
+2026-07-09 16:00:04,682 INFO MDD: 48 files
+2026-07-09 16:02:04,866 INFO MDD kept 48 subjects
+2026-07-09 16:02:04,866 INFO HC: 40 files
+2026-07-09 16:03:49,492 INFO HC kept 40 subjects
+2026-07-09 16:03:52,511 INFO adjacency from MDD001.set shape=(60, 60) nnz=380
+2026-07-09 16:03:54,779 INFO cluster 1samp MDD pos-neg n=48
+2026-07-09 16:04:10,518 INFO MDD pos_vs_neg: 56 clusters, 0 p<0.05
+2026-07-09 16:04:10,521 INFO cluster 1samp HC pos-neg n=40
+2026-07-09 16:04:24,601 INFO HC pos_vs_neg: 30 clusters, 0 p<0.05
+2026-07-09 16:04:24,615 INFO cluster indep group main effect MDD vs HC
+2026-07-09 16:04:42,535 INFO group_main: 35 clusters, 1 p<0.05
+2026-07-09 16:04:42,542 INFO cluster indep interaction (pos-neg) MDD vs HC
+2026-07-09 16:05:01,271 INFO interaction: 69 clusters, 0 p<0.05
+2026-07-09 16:05:01,271 INFO done → F:\ZJF_HLG\results\expectation\erp
+2026-07-09 16:13:04,978 INFO params baseline=(-0.2, 0.0) sfreq=1000 window=(-0.2,3) n_perm=5000 quick=False
+2026-07-09 16:13:04,979 INFO MDD: 48 files
+2026-07-09 16:14:29,706 INFO MDD kept 48 subjects
+2026-07-09 16:14:29,707 INFO HC: 40 files
+2026-07-09 16:16:04,392 INFO HC kept 40 subjects
+2026-07-09 16:16:04,771 INFO adjacency from MDD001.set shape=(60, 60) nnz=380
+2026-07-09 16:16:13,579 INFO cluster 1samp MDD pos-neg n=48
+2026-07-09 16:17:17,748 INFO MDD pos_vs_neg: 57 clusters, 0 p<0.05
+2026-07-09 16:17:17,762 INFO cluster 1samp HC pos-neg n=40
+2026-07-09 16:18:20,913 INFO HC pos_vs_neg: 44 clusters, 0 p<0.05
+2026-07-09 16:18:20,974 INFO cluster indep group main effect MDD vs HC
+2026-07-09 16:19:55,647 INFO group_main: 36 clusters, 1 p<0.05
+2026-07-09 16:19:55,681 INFO cluster indep interaction (pos-neg) MDD vs HC
+2026-07-09 16:21:37,239 INFO interaction: 100 clusters, 0 p<0.05
+2026-07-09 16:21:37,239 INFO done → F:\ZJF_HLG\results\expectation\erp
+2026-07-09 16:30:38,630 INFO params baseline=(-0.25, 0.0) sfreq=250 window=(-0.2,3) n_perm=5000 quick=False
+2026-07-09 16:30:38,631 INFO MDD: 48 files
+2026-07-09 16:32:40,432 INFO MDD kept 48 subjects
+2026-07-09 16:32:40,433 INFO HC: 40 files
+2026-07-09 16:34:22,576 INFO HC kept 40 subjects
+2026-07-09 16:34:24,028 INFO adjacency from MDD001.set shape=(60, 60) nnz=380
+2026-07-09 16:34:26,180 INFO cluster 1samp MDD pos-neg n=48
+2026-07-09 16:34:43,615 INFO MDD pos_vs_neg: 45 clusters, 0 p<0.05
+2026-07-09 16:34:43,619 INFO cluster 1samp HC pos-neg n=40
+2026-07-09 16:34:59,156 INFO HC pos_vs_neg: 47 clusters, 0 p<0.05
+2026-07-09 16:34:59,170 INFO cluster indep group main effect MDD vs HC
+2026-07-09 16:35:19,115 INFO group_main: 39 clusters, 0 p<0.05
+2026-07-09 16:35:19,123 INFO cluster indep interaction (pos-neg) MDD vs HC
+2026-07-09 16:35:41,301 INFO interaction: 97 clusters, 0 p<0.05
+2026-07-09 16:35:41,301 INFO done → F:\ZJF_HLG\results\expectation\erp
+2026-07-09 16:38:46,517 INFO params baseline=(-0.5, 0.0) sfreq=250 window=(-0.5,2.5) n_perm=5000 quick=False
+2026-07-09 16:38:46,517 INFO MDD: 48 files
+2026-07-09 16:39:20,592 INFO params baseline=(-0.5, 0.0) sfreq=250 window=(-0.5,2.5) n_perm=5000 quick=False
+2026-07-09 16:39:20,595 INFO MDD: 48 files
+2026-07-09 16:41:29,859 INFO MDD kept 48 subjects
+2026-07-09 16:41:29,860 INFO HC: 40 files
+2026-07-09 16:43:28,160 INFO HC kept 40 subjects
+2026-07-09 16:44:15,265 INFO adjacency from MDD001.set shape=(60, 60) nnz=380
+2026-07-09 16:44:18,390 INFO cluster 1samp MDD pos-neg n=48
+2026-07-09 16:48:25,560 INFO MDD pos_vs_neg: 41 clusters, 0 p<0.05
+2026-07-09 16:48:25,565 INFO cluster 1samp HC pos-neg n=40
+2026-07-09 16:49:07,023 INFO HC pos_vs_neg: 41 clusters, 0 p<0.05
+2026-07-09 16:49:07,051 INFO cluster indep group main effect MDD vs HC
+2026-07-09 16:49:40,380 INFO group_main: 34 clusters, 1 p<0.05
+2026-07-09 16:49:40,387 INFO cluster indep interaction (pos-neg) MDD vs HC
+2026-07-09 16:50:15,296 INFO interaction: 77 clusters, 0 p<0.05
+2026-07-09 16:50:15,297 INFO done → F:\ZJF_HLG\results\expectation\erp
+2026-07-09 16:54:32,030 INFO params baseline=(-0.5, 0.0) sfreq=250 window=(-0.5,2.5) n_perm=5000 quick=False
+2026-07-09 16:54:32,031 INFO MDD: 48 files
+2026-07-09 16:55:10,891 INFO MDD kept 48 subjects
+2026-07-09 16:55:10,892 INFO HC: 40 files
+2026-07-09 16:55:45,108 INFO HC kept 40 subjects
+2026-07-09 16:55:45,501 INFO adjacency from MDD001.set shape=(60, 60) nnz=380
+2026-07-09 16:55:47,602 INFO cluster 1samp MDD pos-neg n=48
+2026-07-09 16:56:02,659 INFO MDD pos_vs_neg: 41 clusters, 0 p<0.05
+2026-07-09 16:56:02,663 INFO cluster 1samp HC pos-neg n=40
+2026-07-09 16:56:16,286 INFO HC pos_vs_neg: 41 clusters, 0 p<0.05
+2026-07-09 16:56:16,302 INFO cluster 1samp valence main effect pos-neg n=88
+2026-07-09 16:56:33,967 INFO valence_main: 21 clusters, 0 p<0.05
+2026-07-09 16:56:33,983 INFO cluster indep group main effect MDD vs HC
+2026-07-09 16:56:53,964 INFO group_main: 34 clusters, 1 p<0.05
+2026-07-09 16:56:53,971 INFO cluster indep interaction (pos-neg) MDD vs HC
+2026-07-09 16:57:13,175 INFO interaction: 77 clusters, 0 p<0.05
+2026-07-09 16:57:13,175 INFO done → F:\ZJF_HLG\results\expectation\erp
+2026-07-09 17:01:40,135 INFO params baseline=(-0.2, 0.0) sfreq=200 window=(-0.2,2.5) n_perm=5000 quick=False
+2026-07-09 17:01:40,136 INFO MDD: 48 files
+2026-07-09 17:02:17,783 INFO MDD kept 48 subjects
+2026-07-09 17:02:17,784 INFO HC: 40 files
+2026-07-09 17:02:50,122 INFO HC kept 40 subjects
+2026-07-09 17:02:50,515 INFO adjacency from MDD001.set shape=(60, 60) nnz=380
+2026-07-09 17:02:52,149 INFO cluster 1samp MDD pos-neg n=48
+2026-07-09 17:03:04,314 INFO MDD pos_vs_neg: 52 clusters, 0 p<0.05
+2026-07-09 17:03:04,317 INFO cluster 1samp HC pos-neg n=40
+2026-07-09 17:03:13,436 INFO HC pos_vs_neg: 28 clusters, 0 p<0.05
+2026-07-09 17:03:13,449 INFO cluster 1samp valence main effect pos-neg n=88
+2026-07-09 17:03:24,929 INFO valence_main: 23 clusters, 0 p<0.05
+2026-07-09 17:03:24,942 INFO cluster indep group main effect MDD vs HC
+2026-07-09 17:03:37,530 INFO group_main: 37 clusters, 1 p<0.05
+2026-07-09 17:03:37,535 INFO cluster indep interaction (pos-neg) MDD vs HC
+2026-07-09 17:03:50,785 INFO interaction: 67 clusters, 0 p<0.05
+2026-07-09 17:03:50,785 INFO done → F:\ZJF_HLG\results\expectation\erp

@@ -13,13 +13,15 @@
 
 ## 环境
 
-- Conda 环境：`mne_env`（`conda activate mne_env`）
+- 计算：优先 `mne_env`（`conda activate mne_env`）
+- 作图：本机用 **conda `base`**（`matplotlib.savefig` / MNE topomap 在 base 正常；`mne_env` 可能崩溃）
 - 主语言：**Python**；EEG 分析以 **MNE** 为主
 - 从项目根目录运行脚本，或保证 `ROOT`（`config.paths`）可被导入
 
 ## 代码原则
 
 - **简洁**：单文件原则不超过 **250 行**；超出则拆到 `utils/` 或拆成同 stage 下多个小脚本
+- **计算与绘图分离**：跑结果（读数据、算指标、写 `results/`）与绘图（读已有结果、写 `figures/`）必须分成不同脚本，不要写在同一个文件里。命名建议：`run_*.py` / `compute_*.py` 负责计算；`plot_*.py` 负责作图
 - 路径一律从 [`config/paths.py`](config/paths.py) 读取，**禁止**在分析脚本里硬编码 `F:\HLG\...`
 - 原始数据只读；输出只写入本仓库的 `results/`、`figures/`、`logs/`
 - 不做无关重构；不擅自 `git commit` / `push`（除非用户明确要求）
@@ -63,8 +65,8 @@
 
 1. 确认 epoch（`expectation` 或 `feedback`）与 stage 名称
 2. 调用 `ensure_stage_dirs`（或手动建齐五类目录）
-3. 在 `src/{epoch}/{stage}/` 写短脚本；共用逻辑放 `utils/`
-4. 结果 / 图 / 日志写入对应 `results` / `figures` / `logs`
+3. 在 `src/{epoch}/{stage}/` 分别写计算脚本与绘图脚本（勿混在同一文件）；共用逻辑放 `utils/`
+4. 先跑计算写入 `results/`，再跑绘图写入 `figures/`；日志写入对应 `logs/`
 5. 关键测试放在 `tests/{epoch}/`
 
 ## 探索性工作
