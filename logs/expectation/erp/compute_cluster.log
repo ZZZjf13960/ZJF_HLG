@@ -136,3 +136,37 @@
 2026-07-09 17:03:37,535 INFO cluster indep interaction (pos-neg) MDD vs HC
 2026-07-09 17:03:50,785 INFO interaction: 67 clusters, 0 p<0.05
 2026-07-09 17:03:50,785 INFO done → F:\ZJF_HLG\results\expectation\erp
+2026-07-11 19:20:14,920 INFO params baseline=(-0.2, 0.0) sfreq=200 window=(-0.2,2.5) n_perm=5000 quick=False
+2026-07-11 19:20:14,972 INFO MDD: 48 files
+2026-07-11 19:22:32,356 INFO MDD kept 48 subjects
+2026-07-11 19:22:32,356 INFO HC: 40 files
+2026-07-11 19:24:17,956 INFO HC kept 40 subjects
+2026-07-11 19:24:20,151 INFO adjacency from MDD001.set shape=(60, 60) nnz=380
+2026-07-11 19:24:21,556 INFO cluster 1samp MDD pos-neg n=48
+2026-07-11 19:24:33,422 INFO MDD pos_vs_neg: 52 clusters, 0 p<0.05
+2026-07-11 19:24:33,425 INFO cluster 1samp HC pos-neg n=40
+2026-07-11 19:24:42,476 INFO HC pos_vs_neg: 28 clusters, 0 p<0.05
+2026-07-11 19:24:42,489 INFO cluster 1samp valence main effect pos-neg n=88
+2026-07-11 19:24:53,499 INFO valence_main: 23 clusters, 0 p<0.05
+2026-07-11 19:24:53,511 INFO cluster indep group main effect MDD vs HC
+2026-07-11 19:25:01,415 INFO group_main: 16 clusters, 1 p<0.05
+2026-07-11 19:25:01,422 INFO cluster indep interaction (pos-neg) MDD vs HC
+2026-07-11 19:25:09,515 INFO interaction: 39 clusters, 0 p<0.05
+2026-07-11 19:25:09,515 INFO done → F:\ZJF_HLG\results\expectation\erp
+2026-07-11 20:14:56,655 INFO params baseline=(-0.2, 0.0) sfreq=200 window=(-0.2,2.5) n_perm=5000 quick=False
+2026-07-11 20:14:56,656 INFO MDD: 48 files
+2026-07-11 20:16:56,381 INFO MDD kept 48 subjects
+2026-07-11 20:16:56,382 INFO HC: 40 files
+2026-07-11 20:19:00,507 INFO HC kept 40 subjects
+2026-07-11 20:19:00,988 INFO adjacency from MDD001.set shape=(60, 60) nnz=380
+2026-07-11 20:19:03,801 INFO cluster 1samp MDD pos-neg n=48
+2026-07-11 20:19:15,848 INFO MDD pos_vs_neg: thr=2.012, 52 clusters, 0 p<0.05
+2026-07-11 20:19:15,851 INFO cluster 1samp HC pos-neg n=40
+2026-07-11 20:19:25,338 INFO HC pos_vs_neg: thr=2.023, 28 clusters, 0 p<0.05
+2026-07-11 20:19:25,349 INFO cluster 1samp valence main effect pos-neg n=88
+2026-07-11 20:19:36,535 INFO valence_main: thr=1.988, 23 clusters, 0 p<0.05
+2026-07-11 20:19:36,548 INFO cluster indep group main effect MDD vs HC
+2026-07-11 20:19:48,161 INFO group_main: thr=1.988, 16 clusters, 1 p<0.05
+2026-07-11 20:19:48,166 INFO cluster indep interaction (pos-neg) MDD vs HC
+2026-07-11 20:19:59,404 INFO interaction: thr=1.988, 39 clusters, 0 p<0.05
+2026-07-11 20:19:59,404 INFO done → F:\ZJF_HLG\results\expectation\erp

@@ -1,7 +1,8 @@
 """Expectation time-frequency: single-trial + subject-average Morlet power.
 
-Per subject: crop (-1, 4.5) → resample 100 Hz → scale V→µV (×1e6)
-→ Morlet TFR (keep trials) → baseline (-0.4, -0.1) logratio → crop (-0.5, 3.0).
+Per subject: crop (-1, 4.5) → resample → Morlet TFR (keep trials)
+→ single: per-trial baseline → crop (-0.5, 3.0)
+→ subject mean: trial-average first → baseline → crop
 Saves single-trial NPZs and stacked subject means for group analyses.
 """
 
@@ -27,9 +28,9 @@ from utils.tf import (  # noqa: E402
     subject_tf_condition,
 )
 
-CROP = (-1.0, 4.5)
+CROP = (-1.0, 5)
 SFREQ = 100.0
-BASELINE = (-0.4, -0.1)
+BASELINE = (-0.8, -0.2)
 BASELINE_MODE = "logratio"
 TMIN, TMAX = -0.5, 3.0
 N_JOBS = -1
@@ -48,7 +49,10 @@ def _setup_log(log_dir: Path) -> logging.Logger:
     logger.handlers.clear()
     logger.setLevel(logging.INFO)
     fmt = logging.Formatter("%(asctime)s %(levelname)s %(message)s")
-    for h in (logging.FileHandler(log_dir / "compute_tfr.log", encoding="utf-8"), logging.StreamHandler()):
+    for h in (
+        logging.FileHandler(log_dir / "compute_tfr.log", encoding="utf-8"),
+        logging.StreamHandler(),
+    ):
         h.setFormatter(fmt)
         logger.addHandler(h)
     return logger
@@ -63,7 +67,8 @@ def main() -> None:
     freqs = default_freqs(2.0, 30.0, 1.0)
 
     log.info(
-        "TF crop=%s sfreq=%s scale=V→µV baseline=%s mode=%s final=(%s,%s) freqs=%s..%s n=%d",
+        "TF crop=%s sfreq=%s baseline=%s mode=%s "
+        "single=per-trial-baseline mean=avg-then-baseline final=(%s,%s) freqs=%s..%s",
         CROP,
         SFREQ,
         BASELINE,
@@ -72,13 +77,9 @@ def main() -> None:
         TMAX,
         freqs[0],
         freqs[-1],
-        len(freqs),
     )
 
-    # cond → list of subject means (n_ch, n_f, n_t) + ids
-    stack: dict[str, dict[str, list]] = {
-        g: {c: [] for c in COND_MARKERS} for g in GROUPS
-    }
+    stack: dict[str, dict[str, list]] = {g: {c: [] for c in COND_MARKERS} for g in GROUPS}
     ids: dict[str, list[str]] = {g: [] for g in GROUPS}
     times = freqs_out = ch_names = None
 
@@ -113,22 +114,23 @@ def main() -> None:
                     log.warning("%s missing cond %s", sid, cond)
                     ok = False
                     break
-                save_subject_single(
-                    single_root / g / f"{sid}_{cond}.npz",
-                    res,
-                    sid,
-                    cond,
-                )
+                save_subject_single(single_root / g / f"{sid}_{cond}.npz", res, sid, cond)
                 subj_means[cond] = res["mean"]
                 times, freqs_out, ch_names = res["times"], res["freqs"], res["ch_names"]
-                log.info("%s %s trials=%d shape=%s", sid, cond, res["n_trials"], res["single"].shape)
+                log.info(
+                    "%s %s trials=%d single=%s mean=%s",
+                    sid,
+                    cond,
+                    res["n_trials"],
+                    res["single"].shape,
+                    res["mean"].shape,
+                )
             if not ok:
                 continue
             ids[g].append(sid)
             for cond in COND_MARKERS:
                 stack[g][cond].append(subj_means[cond])
 
-    # stacked subject averages: (n_subj, n_ch, n_freq, n_time)
     avg_dir = out / "subject_avg"
     avg_dir.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
@@ -142,7 +144,8 @@ def main() -> None:
         tmin=TMIN,
         tmax=TMAX,
         sfreq=SFREQ,
-        voltage_unit="uV",
+        baseline_policy_single="per_trial",
+        baseline_policy_mean="average_then_baseline",
         mdd_ids=np.array(ids["MDD"], dtype=object),
         hc_ids=np.array(ids["HC"], dtype=object),
     )

@@ -31,13 +31,6 @@ def prepare_epochs_tf(
     return epochs
 
 
-def scale_epochs_v_to_uv(epochs):
-    """In-place scale Epochs from V → µV (×1e6) before TFR."""
-    epochs = epochs.copy()
-    epochs.apply_function(lambda x: x * 1e6, channel_wise=False, verbose="ERROR")
-    return epochs
-
-
 def epochs_by_marker(epochs, marker: int):
     keys = event_keys_for_marker(epochs.event_id, marker)
     if not keys:
@@ -73,13 +66,14 @@ def baseline_and_crop_tfr(
     tmin: float = -0.5,
     tmax: float = 3.0,
 ):
-    """Baseline-correct TFR then crop analysis window."""
+    """Baseline-correct TFR then crop analysis window (in-place copy)."""
+    power = power.copy()
     power.apply_baseline(baseline=baseline, mode=mode, verbose="ERROR")
     return power.crop(tmin=tmin, tmax=tmax, include_tmax=True)
 
 
 def tfr_to_arrays(power) -> tuple[np.ndarray, np.ndarray, np.ndarray, list[str]]:
-    """Return power (n_ep, n_ch, n_freq, n_time), times, freqs, ch_names as float32."""
+    """Return power array, times, freqs, ch_names (float32 data)."""
     data = np.asarray(power.data, dtype=np.float32)
     times = np.asarray(power.times, dtype=np.float64)
     freqs = np.asarray(power.freqs, dtype=np.float64)
@@ -100,32 +94,76 @@ def subject_tf_condition(
     tmax: float = 3.0,
     n_jobs: int = 1,
 ) -> dict | None:
-    """Full TF pipeline for one marker; returns single-trial + trial-mean arrays.
+    """TF for one marker.
 
-    Signal is scaled V→µV before Morlet, so raw power is in µV².
-    With logratio baseline the corrected values remain dimensionless
-    (scale cancels); absolute/pre-baseline power uses µV².
+    - single: per-trial baseline → crop
+    - mean: trial-average first → baseline → crop (group-level policy)
     """
     ep = prepare_epochs_tf(epochs, crop=crop, sfreq=sfreq)
-    ep = scale_epochs_v_to_uv(ep)
     picked = epochs_by_marker(ep, marker)
     if picked is None:
         return None
     power = compute_tfr_power(picked, freqs, n_jobs=n_jobs)
-    power = baseline_and_crop_tfr(power, baseline=baseline, mode=mode, tmin=tmin, tmax=tmax)
-    data, times, freqs_out, ch_names = tfr_to_arrays(power)
+
+    # single-trial: correct each trial
+    power_s = baseline_and_crop_tfr(power, baseline=baseline, mode=mode, tmin=tmin, tmax=tmax)
+    single, times, freqs_out, ch_names = tfr_to_arrays(power_s)
+
+    # subject mean: average trials, then baseline-correct
+    power_m = power.average()
+    power_m = baseline_and_crop_tfr(power_m, baseline=baseline, mode=mode, tmin=tmin, tmax=tmax)
+    mean, _, _, _ = tfr_to_arrays(power_m)
+    # AverageTFR data is (n_ch, n_freq, n_time) — drop leading dim if present
+    if mean.ndim == 4 and mean.shape[0] == 1:
+        mean = mean[0]
+
     return {
-        "single": data,  # (n_trials, n_ch, n_freq, n_time)
-        "mean": data.mean(axis=0),  # (n_ch, n_freq, n_time)
+        "single": single,
+        "mean": mean,
         "times": times,
         "freqs": freqs_out,
         "ch_names": ch_names,
-        "n_trials": int(data.shape[0]),
+        "n_trials": int(single.shape[0]),
         "marker": int(marker),
     }
 
 
 COND_MARKERS = {"pos": MARK_EXP_POS, "neg": MARK_EXP_NEG}
+
+
+def load_subject_avg(avg_dir: Path, group: str, cond: str):
+    """Load subject_avg/{group}_{cond}.npz → power (n_subj, n_ch, n_f, n_t)."""
+    path = avg_dir / f"{group}_{cond}.npz"
+    if not path.is_file():
+        raise FileNotFoundError(path)
+    z = np.load(path, allow_pickle=True)
+    return {
+        "power": np.asarray(z["power"], dtype=np.float64),
+        "times": np.asarray(z["times"], dtype=float),
+        "freqs": np.asarray(z["freqs"], dtype=float),
+        "ch_names": [str(c) for c in z["ch_names"]],
+        "ids": [str(i) for i in z["ids"]],
+    }
+
+
+def tf_to_cluster_X(power: np.ndarray) -> np.ndarray:
+    """(n_subj, n_ch, n_freq, n_time) → (n_subj, n_time, n_freq*n_ch) for MNE."""
+    # C-order flatten of (n_freq, n_ch) matches combine_adjacency(n_freq, ch_adj)
+    return np.ascontiguousarray(power.transpose(0, 3, 2, 1)).reshape(
+        power.shape[0], power.shape[3], power.shape[2] * power.shape[1]
+    )
+
+
+def tf_space_adjacency(ch_adjacency, n_freq: int):
+    """Sensor × frequency adjacency for flattened last dim of tf_to_cluster_X."""
+    from mne.stats import combine_adjacency
+
+    return combine_adjacency(n_freq, ch_adjacency)
+
+
+def mask_flat_to_tf(mask, n_times: int, n_freq: int, n_chan: int) -> np.ndarray:
+    """Cluster mask (n_times, n_freq*n_chan) → (n_times, n_freq, n_chan)."""
+    return np.asarray(mask, dtype=bool).reshape(n_times, n_freq, n_chan)
 
 
 def save_subject_single(path: Path, result: dict, subject_id: str, cond: str) -> None:

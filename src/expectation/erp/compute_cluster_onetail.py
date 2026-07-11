@@ -1,15 +1,7 @@
-"""Expectation ERP cluster tests with one-tailed permutation (tail=±1).
+"""Expectation ERP cluster tests with one-tailed TFCE (tail=±1).
 
-Does NOT modify compute_cluster.py (two-tailed). Same preprocessing & contrasts;
-results go to results/expectation/erp/tail_pos/ and tail_neg/.
-
-  tail=1  → positive effects (pos>neg, MDD>HC, …)
-  tail=-1 → negative effects
-
-Run:
-  python src/expectation/erp/compute_cluster_onetail.py
-  python src/expectation/erp/compute_cluster_onetail.py --tail 1
-  python src/expectation/erp/compute_cluster_onetail.py --quick
+Does NOT modify compute_cluster.py (two-tailed). threshold=None → MNE TFCE.
+Results: results/expectation/erp/tail_pos/ and tail_neg/.
 """
 
 from __future__ import annotations
@@ -20,7 +12,6 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT) not in sys.path:
@@ -68,46 +59,39 @@ def _setup_log(log_dir: Path, name: str) -> logging.Logger:
     return logger
 
 
-def _t_threshold(n: int, tail: int, alpha: float = ALPHA) -> float:
-    """One-sided critical t; sign matches MNE tail convention."""
-    thr = float(stats.t.ppf(1 - alpha/2, n - 1))
-    return thr if tail == 1 else -thr
-
-
 def _run_1samp(X, adjacency, n_perm, seed, tail):
+    """threshold=None → MNE TFCE; tail selects one-sided direction."""
     from mne.stats import spatio_temporal_cluster_1samp_test
 
-    thr = _t_threshold(X.shape[0], tail)
     t_obs, clusters, pvals, H0 = spatio_temporal_cluster_1samp_test(
         X,
         adjacency=adjacency,
         n_permutations=n_perm,
-        threshold=thr,
+        threshold=None,
         tail=tail,
         out_type="mask",
         seed=seed,
         n_jobs=20,
         verbose=True,
     )
-    return t_obs, clusters, pvals, H0, thr
+    return t_obs, clusters, pvals, H0
 
 
 def _run_indep(X1, X2, adjacency, n_perm, seed, tail):
     from mne.stats import spatio_temporal_cluster_test
 
-    thr = _t_threshold(min(X1.shape[0], X2.shape[0]), tail)
     t_obs, clusters, pvals, H0 = spatio_temporal_cluster_test(
         [X1, X2],
         adjacency=adjacency,
         n_permutations=n_perm,
-        threshold=thr,
+        threshold=None,
         tail=tail,
         out_type="mask",
         seed=seed,
         n_jobs=20,
         verbose=True,
     )
-    return t_obs, clusters, pvals, H0, thr
+    return t_obs, clusters, pvals, H0
 
 
 def _pack(clusters, pvals):
@@ -115,12 +99,12 @@ def _pack(clusters, pvals):
     return masks, np.asarray([float(p) for p in pvals], dtype=float)
 
 
-def _save(path, t_obs, masks, ps, thr, tail, **extra) -> int:
+def _save(path, t_obs, masks, ps, tail, **extra) -> int:
     np.savez_compressed(
         path,
         t_obs=t_obs,
         pvals=ps,
-        threshold=thr,
+        threshold="tfce",
         tail=tail,
         n_clusters=len(masks),
         **{f"mask_{i}": m for i, m in enumerate(masks)},
@@ -135,14 +119,13 @@ def _run_all_contrasts(data, adjacency, out: Path, log, n_perm: int, tail: int):
     for g in GROUPS:
         diff = data[g]["pos"] - data[g]["neg"]
         log.info("1samp %s pos-neg tail=%s n=%d", g, tail, diff.shape[0])
-        t_obs, clusters, pvals, H0, thr = _run_1samp(diff, adjacency, n_perm, SEED, tail)
+        t_obs, clusters, pvals, H0 = _run_1samp(diff, adjacency, n_perm, SEED, tail)
         masks, ps = _pack(clusters, pvals)
         sig = _save(
             out / f"cluster_{g}_pos_vs_neg.npz",
             t_obs,
             masks,
             ps,
-            thr,
             tail,
             n_subjects=diff.shape[0],
         )
@@ -153,14 +136,13 @@ def _run_all_contrasts(data, adjacency, out: Path, log, n_perm: int, tail: int):
         axis=0,
     )
     log.info("1samp valence main tail=%s n=%d", tail, v_diff.shape[0])
-    t_obs, clusters, pvals, H0, thr = _run_1samp(v_diff, adjacency, n_perm, SEED, tail)
+    t_obs, clusters, pvals, H0 = _run_1samp(v_diff, adjacency, n_perm, SEED, tail)
     masks, ps = _pack(clusters, pvals)
     sig = _save(
         out / "cluster_valence_main.npz",
         t_obs,
         masks,
         ps,
-        thr,
         tail,
         n_subjects=v_diff.shape[0],
     )
@@ -169,14 +151,13 @@ def _run_all_contrasts(data, adjacency, out: Path, log, n_perm: int, tail: int):
     g_mdd = 0.5 * (data["MDD"]["pos"] + data["MDD"]["neg"])
     g_hc = 0.5 * (data["HC"]["pos"] + data["HC"]["neg"])
     log.info("indep group main MDD vs HC tail=%s", tail)
-    t_obs, clusters, pvals, H0, thr = _run_indep(g_mdd, g_hc, adjacency, n_perm, SEED, tail)
+    t_obs, clusters, pvals, H0 = _run_indep(g_mdd, g_hc, adjacency, n_perm, SEED, tail)
     masks, ps = _pack(clusters, pvals)
     sig = _save(
         out / "cluster_group_main.npz",
         t_obs,
         masks,
         ps,
-        thr,
         tail,
         n_mdd=g_mdd.shape[0],
         n_hc=g_hc.shape[0],
@@ -186,14 +167,13 @@ def _run_all_contrasts(data, adjacency, out: Path, log, n_perm: int, tail: int):
     d_mdd = data["MDD"]["pos"] - data["MDD"]["neg"]
     d_hc = data["HC"]["pos"] - data["HC"]["neg"]
     log.info("indep interaction tail=%s", tail)
-    t_obs, clusters, pvals, H0, thr = _run_indep(d_mdd, d_hc, adjacency, n_perm, SEED, tail)
+    t_obs, clusters, pvals, H0 = _run_indep(d_mdd, d_hc, adjacency, n_perm, SEED, tail)
     masks, ps = _pack(clusters, pvals)
     sig = _save(
         out / "cluster_interaction_pos_minus_neg.npz",
         t_obs,
         masks,
         ps,
-        thr,
         tail,
         n_mdd=d_mdd.shape[0],
         n_hc=d_hc.shape[0],

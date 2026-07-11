@@ -72,3 +72,4 @@
 ## 探索性工作
 
 - 临时探索可用 `notebooks/`，正式可复现流程以 `src/` 脚本为准
+- 主 agent 需要摸底仓库信息时，可委托只读 subagent：`.cursor/agents/project-explorer.md`（探究后把结论回传主 agent，不写代码）

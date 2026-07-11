@@ -45,12 +45,9 @@ mpl.rcParams.update(
 )
 
 
-def save_pub(fig, stem: Path, dpi: int = 600) -> None:
+def save_pub(fig, stem: Path, dpi: int = 300) -> None:
     stem.parent.mkdir(parents=True, exist_ok=True)
-    for ext in ("svg", "pdf"):
-        fig.savefig(f"{stem}.{ext}", bbox_inches="tight")
-    fig.savefig(f"{stem}.png", dpi=300, bbox_inches="tight")
-    fig.savefig(f"{stem}.tiff", dpi=dpi, bbox_inches="tight")
+    fig.savefig(f"{stem}.png", dpi=dpi, bbox_inches="tight")
 
 
 def load_brain_avg(avg_dir: Path, group: str, cond: str):
@@ -85,7 +82,7 @@ def main() -> None:
 
     vmax = max(float(np.nanmax(np.abs(v))) for v in maps.values()) or 1.0
     # shared symmetric scale around 0 (logratio)
-    vlim = vmax
+    vlim = .15
 
     fig, axes = plt.subplots(
         2,
@@ -102,7 +99,7 @@ def main() -> None:
             aspect="auto",
             origin="lower",
             extent=(times[0], times[-1], freqs[0], freqs[-1]),
-            cmap="RdBu_r",
+            cmap="viridis",
             vmin=-vlim,
             vmax=vlim,
             interpolation="nearest",

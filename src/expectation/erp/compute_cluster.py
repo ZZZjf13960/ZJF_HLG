@@ -12,7 +12,6 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT) not in sys.path:
@@ -23,9 +22,9 @@ from utils.erp import channel_adjacency_from_subject, stack_group  # noqa: E402
 from utils.io import list_subjects, load_epochs  # noqa: E402
 
 # --- analysis parameters ---
-BASELINE = (-.2, 0.0)
+BASELINE = (-0.2, 0.0)
 SFREQ = 200
-TMIN, TMAX = -.2, 2.5  # post-stimulus window for cluster test
+TMIN, TMAX = -0.2, 2.5  # post-stimulus window for cluster test
 N_PERM = 5000
 SEED = 42
 ALPHA = 0.05
@@ -56,46 +55,30 @@ def _setup_log(log_dir: Path) -> logging.Logger:
     return logger
 
 
-def _t_threshold(n: int, alpha: float = ALPHA) -> float:
-    return float(stats.t.ppf(1 - alpha / 2, n - 1))
+def _t_threshold(df: int, alpha: float = ALPHA) -> float:
+    from scipy import stats
+
+    return float(stats.t.ppf(1 - alpha / 2, df))
 
 
 def _run_1samp(X: np.ndarray, adjacency, n_perm: int, seed: int):
-    """X: (n_subj, n_times, n_chan) difference; two-tailed via abs threshold."""
-    from mne.stats import spatio_temporal_cluster_1samp_test
+    from mne.stats import spatio_temporal_cluster_1samp_test, ttest_1samp_no_p
 
-    n = X.shape[0]
-    thr = _t_threshold(n)
+    thr = _t_threshold(X.shape[0] - 1)
     t_obs, clusters, pvals, H0 = spatio_temporal_cluster_1samp_test(
-        X,
-        adjacency=adjacency,
-        n_permutations=n_perm,
-        threshold=thr,
-        tail=0,
-        out_type="mask",
-        seed=seed,
-        n_jobs=10,
-        verbose=True,
+        X, adjacency=adjacency, n_permutations=n_perm, threshold=thr, tail=0,
+        stat_fun=ttest_1samp_no_p, out_type="mask", seed=seed, n_jobs=10, verbose=True,
     )
     return t_obs, clusters, pvals, H0, thr
 
 
 def _run_indep(X1: np.ndarray, X2: np.ndarray, adjacency, n_perm: int, seed: int):
-    """Independent samples cluster test; X*: (n_subj, n_times, n_chan)."""
-    from mne.stats import spatio_temporal_cluster_test
+    from mne.stats import spatio_temporal_cluster_test, ttest_ind_no_p
 
-    n = min(X1.shape[0], X2.shape[0])
-    thr = _t_threshold(n)
+    thr = _t_threshold(X1.shape[0] + X2.shape[0] - 2)
     t_obs, clusters, pvals, H0 = spatio_temporal_cluster_test(
-        [X1, X2],
-        adjacency=adjacency,
-        n_permutations=n_perm,
-        threshold=thr,
-        tail=0,
-        out_type="mask",
-        seed=seed,
-        n_jobs=10,
-        verbose=True,
+        [X1, X2], adjacency=adjacency, n_permutations=n_perm, threshold=thr, tail=0,
+        stat_fun=ttest_ind_no_p, out_type="mask", seed=seed, n_jobs=10, verbose=True,
     )
     return t_obs, clusters, pvals, H0, thr
 
@@ -108,13 +91,12 @@ def _pack_clusters(clusters, pvals):
     return masks, np.asarray(ps, dtype=float)
 
 
-def _save_cluster(path: Path, t_obs, masks, ps, thr, **extra) -> int:
-    """Save cluster npz; return number of clusters with p < ALPHA."""
+def _save_cluster(path: Path, t_obs, masks, ps, thr: float, **extra) -> int:
     np.savez_compressed(
         path,
         t_obs=t_obs,
         pvals=ps,
-        threshold=thr,
+        threshold=float(thr),
         n_clusters=len(masks),
         **{f"mask_{i}": m for i, m in enumerate(masks)},
         **extra,
@@ -200,7 +182,7 @@ def main() -> None:
             thr,
             n_subjects=diff.shape[0],
         )
-        log.info("%s pos_vs_neg: %d clusters, %d p<%.2f", g, len(ps), sig, ALPHA)
+        log.info("%s pos_vs_neg: thr=%.3f, %d clusters, %d p<%.2f", g, thr, len(ps), sig, ALPHA)
 
     # valence (expectation) main effect: pos-neg pooled across groups
     v_diff = np.concatenate(
@@ -223,7 +205,7 @@ def main() -> None:
         n_mdd=data["MDD"]["pos"].shape[0],
         n_hc=data["HC"]["pos"].shape[0],
     )
-    log.info("valence_main: %d clusters, %d p<%.2f", len(ps), sig, ALPHA)
+    log.info("valence_main: thr=%.3f, %d clusters, %d p<%.2f", thr, len(ps), sig, ALPHA)
 
     # group main effect: collapse conditions → (pos+neg)/2, MDD vs HC
     g_mdd = 0.5 * (data["MDD"]["pos"] + data["MDD"]["neg"])
@@ -240,7 +222,7 @@ def main() -> None:
         n_mdd=g_mdd.shape[0],
         n_hc=g_hc.shape[0],
     )
-    log.info("group_main: %d clusters, %d p<%.2f", len(ps), sig, ALPHA)
+    log.info("group_main: thr=%.3f, %d clusters, %d p<%.2f", thr, len(ps), sig, ALPHA)
 
     # interaction: group difference of (pos-neg)
     d_mdd = data["MDD"]["pos"] - data["MDD"]["neg"]
@@ -257,7 +239,7 @@ def main() -> None:
         n_mdd=d_mdd.shape[0],
         n_hc=d_hc.shape[0],
     )
-    log.info("interaction: %d clusters, %d p<%.2f", len(ps), sig, ALPHA)
+    log.info("interaction: thr=%.3f, %d clusters, %d p<%.2f", thr, len(ps), sig, ALPHA)
     log.info("done → %s", out)
 
 

@@ -64,12 +64,9 @@ mpl.rcParams.update(
 )
 
 
-def save_pub(fig, stem: Path, dpi: int = 600) -> None:
+def save_pub(fig, stem: Path, dpi: int = 300) -> None:
     stem.parent.mkdir(parents=True, exist_ok=True)
-    for ext in ("svg", "pdf"):
-        fig.savefig(f"{stem}.{ext}", bbox_inches="tight")
-    fig.savefig(f"{stem}.png", dpi=300, bbox_inches="tight")
-    fig.savefig(f"{stem}.tiff", dpi=dpi, bbox_inches="tight")
+    fig.savefig(f"{stem}.png", dpi=dpi, bbox_inches="tight")
 
 
 def largest_sig_cluster(z, alpha: float = ALPHA):
@@ -118,7 +115,7 @@ def make_info(ch_names):
     return info
 
 
-def _draw_topo(ax, data, info, vlim, cmap="RdBu_r"):
+def _draw_topo(ax, data, info, vlim, cmap="viridis"):
     return mne.viz.plot_topomap(
         data,
         info,

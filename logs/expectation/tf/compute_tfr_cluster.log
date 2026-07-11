@@ -1,0 +1,84 @@
+2026-07-10 11:38:53,847 INFO TF cluster n_perm=50 shape=(t=351,f=29,ch=60) features=610740 quick=True
+2026-07-10 11:38:57,782 INFO adjacency space=(1740, 1740) nnz=14380
+2026-07-10 11:38:57,814 INFO 1samp MDD pos-neg n=2 X=(2, 351, 1740)
+2026-07-10 11:39:20,275 INFO MDD pos_vs_neg: 9622 clusters, 0 p<0.05
+2026-07-10 11:39:20,280 INFO 1samp HC pos-neg n=2 X=(2, 351, 1740)
+2026-07-10 11:39:48,757 INFO HC pos_vs_neg: 13081 clusters, 0 p<0.05
+2026-07-10 11:39:48,778 INFO 1samp valence main n=4
+2026-07-10 11:39:55,962 INFO valence_main: 2735 clusters, 0 p<0.05
+2026-07-10 11:39:55,979 INFO indep group main MDD vs HC
+2026-07-10 11:40:04,150 INFO group_main: 2618 clusters, 0 p<0.05
+2026-07-10 11:40:04,162 INFO indep interaction (pos-neg) MDD vs HC
+2026-07-10 11:40:14,448 INFO interaction: 3682 clusters, 0 p<0.05
+2026-07-10 11:40:14,448 INFO done → F:\ZJF_HLG\results\expectation\tf\cluster
+2026-07-10 13:51:54,392 INFO TF cluster n_perm=2000 shape=(t=351,f=29,ch=60) features=610740 quick=False
+2026-07-10 13:51:55,670 INFO adjacency space=(1740, 1740) nnz=14380
+2026-07-10 13:51:55,853 INFO 1samp MDD pos-neg n=48 X=(48, 351, 1740)
+2026-07-10 14:12:07,955 INFO TF cluster n_perm=2000 shape=(t=351,f=29,ch=60) features=610740 quick=False
+2026-07-10 14:12:10,835 INFO adjacency space=(1740, 1740) nnz=14380
+2026-07-10 14:12:10,975 INFO 1samp MDD pos-neg n=48 X=(48, 351, 1740)
+2026-07-10 14:12:40,492 INFO TF cluster n_perm=5000 shape=(t=351,f=29,ch=60) features=610740 quick=False
+2026-07-10 14:12:41,501 INFO adjacency space=(1740, 1740) nnz=14380
+2026-07-10 14:12:41,639 INFO 1samp MDD pos-neg n=48 X=(48, 351, 1740)
+2026-07-10 14:14:21,642 INFO MDD_pos_vs_neg: 253 clusters, 0 p<0.05
+2026-07-10 14:14:21,775 INFO 1samp HC pos-neg n=40 X=(40, 351, 1740)
+2026-07-10 14:15:58,440 INFO HC_pos_vs_neg: 211 clusters, 0 p<0.05
+2026-07-10 14:15:58,891 INFO 1samp valence main n=88
+2026-07-10 14:18:16,398 INFO valence_main: 279 clusters, 0 p<0.05
+2026-07-10 14:18:16,779 INFO indep group main MDD vs HC
+2026-07-10 14:21:40,134 INFO group_main: 149 clusters, 1 p<0.05
+2026-07-10 14:21:40,432 INFO indep interaction (pos-neg) MDD vs HC
+2026-07-10 14:26:39,246 INFO interaction_pos_minus_neg: 184 clusters, 1 p<0.05
+2026-07-10 14:26:39,262 INFO done → F:\ZJF_HLG\results\expectation\tf\cluster
+2026-07-10 15:28:18,130 INFO TF cluster n_perm=5000 shape=(t=351,f=29,ch=60) features=610740 quick=False
+2026-07-10 15:28:21,120 INFO adjacency space=(1740, 1740) nnz=14380
+2026-07-10 15:28:21,261 INFO 1samp MDD pos-neg n=48 X=(48, 351, 1740)
+2026-07-10 15:29:51,619 INFO MDD_pos_vs_neg: 248 clusters, 0 p<0.05
+2026-07-10 15:29:51,742 INFO 1samp HC pos-neg n=40 X=(40, 351, 1740)
+2026-07-10 15:31:03,526 INFO HC_pos_vs_neg: 234 clusters, 0 p<0.05
+2026-07-10 15:31:03,986 INFO 1samp valence main n=88
+2026-07-10 15:33:02,528 INFO valence_main: 241 clusters, 0 p<0.05
+2026-07-10 15:33:02,940 INFO indep group main MDD vs HC
+2026-07-10 15:35:40,782 INFO group_main: 133 clusters, 0 p<0.05
+2026-07-10 15:35:41,018 INFO indep interaction (pos-neg) MDD vs HC
+2026-07-10 15:38:21,007 INFO interaction_pos_minus_neg: 189 clusters, 0 p<0.05
+2026-07-10 15:38:21,015 INFO done → F:\ZJF_HLG\results\expectation\tf\cluster
+2026-07-10 16:11:59,072 INFO TF cluster n_perm=5000 shape=(t=351,f=29,ch=60) features=610740 quick=False
+2026-07-10 16:12:01,994 INFO adjacency space=(1740, 1740) nnz=14380
+2026-07-10 16:12:02,131 INFO 1samp MDD pos-neg n=48 X=(48, 351, 1740)
+2026-07-10 16:13:28,270 INFO MDD_pos_vs_neg: 870 clusters, 1 p<0.05
+2026-07-10 16:13:28,432 INFO 1samp HC pos-neg n=40 X=(40, 351, 1740)
+2026-07-10 16:14:45,470 INFO HC_pos_vs_neg: 1083 clusters, 0 p<0.05
+2026-07-10 16:14:45,964 INFO 1samp valence main n=88
+2026-07-10 16:16:37,106 INFO valence_main: 988 clusters, 0 p<0.05
+2026-07-10 16:16:37,529 INFO indep group main MDD vs HC
+2026-07-10 16:19:35,439 INFO group_main: 906 clusters, 0 p<0.05
+2026-07-10 16:19:35,762 INFO indep interaction (pos-neg) MDD vs HC
+2026-07-10 16:22:27,659 INFO interaction_pos_minus_neg: 1015 clusters, 0 p<0.05
+2026-07-10 16:22:27,696 INFO done → F:\ZJF_HLG\results\expectation\tf\cluster
+2026-07-11 19:52:32,589 INFO TF cluster n_perm=5000 shape=(t=351,f=29,ch=60) features=610740 quick=False
+2026-07-11 19:52:36,011 INFO adjacency space=(1740, 1740) nnz=14380
+2026-07-11 19:52:36,121 INFO 1samp MDD pos-neg n=48 X=(48, 351, 1740)
+2026-07-11 19:53:59,673 INFO MDD_pos_vs_neg: 247 clusters, 0 p<0.05
+2026-07-11 19:53:59,808 INFO 1samp HC pos-neg n=40 X=(40, 351, 1740)
+2026-07-11 19:55:13,190 INFO HC_pos_vs_neg: 244 clusters, 0 p<0.05
+2026-07-11 19:55:13,636 INFO 1samp valence main n=88
+2026-07-11 19:57:15,888 INFO valence_main: 258 clusters, 0 p<0.05
+2026-07-11 19:57:16,289 INFO indep group main MDD vs HC
+2026-07-11 19:59:02,419 INFO group_main: 145 clusters, 0 p<0.05
+2026-07-11 19:59:02,709 INFO indep interaction (pos-neg) MDD vs HC
+2026-07-11 20:00:44,786 INFO interaction_pos_minus_neg: 210 clusters, 0 p<0.05
+2026-07-11 20:00:44,795 INFO done → F:\ZJF_HLG\results\expectation\tf\cluster
+2026-07-11 20:23:32,160 INFO TF cluster n_perm=5000 shape=(t=351,f=29,ch=60) features=610740 quick=False
+2026-07-11 20:23:33,835 INFO adjacency space=(1740, 1740) nnz=14380
+2026-07-11 20:23:33,978 INFO 1samp MDD pos-neg n=48 X=(48, 351, 1740)
+2026-07-11 20:25:04,099 INFO MDD_pos_vs_neg: thr=2.012, 247 clusters, 0 p<0.05
+2026-07-11 20:25:04,227 INFO 1samp HC pos-neg n=40 X=(40, 351, 1740)
+2026-07-11 20:26:21,391 INFO HC_pos_vs_neg: thr=2.023, 244 clusters, 0 p<0.05
+2026-07-11 20:26:21,756 INFO 1samp valence main n=88
+2026-07-11 20:28:22,035 INFO valence_main: thr=1.988, 258 clusters, 0 p<0.05
+2026-07-11 20:28:22,389 INFO indep group main MDD vs HC
+2026-07-11 20:30:12,711 INFO group_main: thr=1.988, 145 clusters, 0 p<0.05
+2026-07-11 20:30:12,972 INFO indep interaction (pos-neg) MDD vs HC
+2026-07-11 20:32:11,735 INFO interaction_pos_minus_neg: thr=1.988, 211 clusters, 1 p<0.05
+2026-07-11 20:32:11,744 INFO done → F:\ZJF_HLG\results\expectation\tf\cluster
