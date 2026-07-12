@@ -1,9 +1,8 @@
-"""Plot expectation TF cluster t-maps (Nature-style).
+"""Plot expectation TF cluster t-maps + topographies (Nature-style).
 
-For each contrast / significant cluster:
-  - t-map: mean t over channels that belong to the cluster
-  - highlight: TF points where ANY channel is in the cluster (opaque);
-    elsewhere faded; black contour around the highlight
+For each significant cluster:
+  - top: t-map (mean t over channels in cluster); highlight TF any-ch mask
+  - bottom: 5 topomaps — MDD/HC × pos/neg power + t, mean over cluster TF
 
 Prefer conda base. Run:
   python src/expectation/tf/plot_tfr_cluster.py
@@ -16,6 +15,7 @@ from pathlib import Path
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+import mne
 import numpy as np
 from matplotlib.colors import Normalize
 from numpy.ma import masked_where
@@ -25,8 +25,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from config.paths import ensure_stage_dirs  # noqa: E402
+from utils.erp import _attach_1020_positions  # noqa: E402
+from utils.tf import load_subject_avg  # noqa: E402
 
-ALPHA = 0.07
+ALPHA = 0.05
 FADE = 0.22
 CONTRASTS = (
     ("cluster_MDD_pos_vs_neg.npz", "MDD pos−neg"),
@@ -35,18 +37,21 @@ CONTRASTS = (
     ("cluster_group_main.npz", "Group main"),
     ("cluster_interaction_pos_minus_neg.npz", "Interaction"),
 )
+COND_PANELS = (
+    ("MDD pos", "MDD", "pos"),
+    ("MDD neg", "MDD", "neg"),
+    ("HC pos", "HC", "pos"),
+    ("HC neg", "HC", "neg"),
+)
 
 mpl.rcParams.update(
     {
         "font.family": "sans-serif",
         "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans", "sans-serif"],
-        "svg.fonttype": "none",
-        "pdf.fonttype": 42,
         "font.size": 7,
         "axes.spines.right": False,
         "axes.spines.top": False,
         "axes.linewidth": 0.8,
-        "legend.frameon": False,
     }
 )
 
@@ -57,7 +62,6 @@ def save_pub(fig, stem: Path, dpi: int = 300) -> None:
 
 
 def sig_clusters(z, alpha: float = ALPHA):
-    """Return list of (size, idx, mask, p) sorted by size descending."""
     n = int(z["n_clusters"])
     pvals = np.asarray(z["pvals"], dtype=float)
     out = []
@@ -65,85 +69,77 @@ def sig_clusters(z, alpha: float = ALPHA):
         p = float(pvals[i])
         if p >= alpha:
             continue
-        mask = np.asarray(z[f"mask_{i}"], dtype=bool)  # (n_t, n_f, n_ch)
+        mask = np.asarray(z[f"mask_{i}"], dtype=bool)
         out.append((int(mask.sum()), i, mask, p))
     out.sort(key=lambda x: x[0], reverse=True)
     return out
 
 
 def cluster_t_and_highlight(t_obs_tf, mask):
-    """Mean t over cluster channels; TF highlight = any channel in cluster.
-
-    t_obs_tf, mask: (n_times, n_freq, n_chan)
-    returns t_map (n_freq, n_time), highlight (n_freq, n_time), n_ch
-    """
     ch = mask.any(axis=(0, 1))
-    if not ch.any():
-        t_map = t_obs_tf.mean(axis=-1)
-        n_ch = t_obs_tf.shape[-1]
-    else:
-        t_map = t_obs_tf[:, :, ch].mean(axis=-1)
-        n_ch = int(ch.sum())
-    highlight = mask.any(axis=2)  # (n_t, n_f)
-    return t_map.T, highlight.T, n_ch  # (n_f, n_t)
+    t_map = t_obs_tf[:, :, ch].mean(axis=-1) if ch.any() else t_obs_tf.mean(axis=-1)
+    n_ch = int(ch.sum()) if ch.any() else t_obs_tf.shape[-1]
+    return t_map.T, mask.any(axis=2).T, n_ch  # (n_f,n_t), (n_f,n_t)
 
 
 def tf_extent(times, freqs):
     dt = float(np.median(np.diff(times))) if len(times) > 1 else 0.0
     df = float(np.median(np.diff(freqs))) if len(freqs) > 1 else 0.0
-    return (
-        times[0] - dt / 2,
-        times[-1] + dt / 2,
-        freqs[0] - df / 2,
-        freqs[-1] + df / 2,
-    )
+    return (times[0] - dt / 2, times[-1] + dt / 2, freqs[0] - df / 2, freqs[-1] + df / 2)
 
 
 def cluster_ranges(times, freqs, highlight_ft):
-    """highlight_ft: (n_freq, n_time)."""
-    t_any = highlight_ft.any(axis=0)
-    f_any = highlight_ft.any(axis=1)
-    ti = np.flatnonzero(t_any)
-    fi = np.flatnonzero(f_any)
-    t0, t1 = float(times[ti[0]]), float(times[ti[-1]])
-    f0, f1 = float(freqs[fi[0]]), float(freqs[fi[-1]])
-    return t0, t1, f0, f1
+    ti = np.flatnonzero(highlight_ft.any(axis=0))
+    fi = np.flatnonzero(highlight_ft.any(axis=1))
+    return float(times[ti[0]]), float(times[ti[-1]]), float(freqs[fi[0]]), float(freqs[fi[-1]])
 
 
-def plot_one(ax, t_ft, highlight, times, freqs, vlim, title):
+def make_info(ch_names):
+    montage = mne.channels.make_standard_montage("standard_1020")
+    std = {c.lower(): c for c in montage.ch_names}
+    names = [std[c.lower()] for c in ch_names]
+    info = mne.create_info(names, sfreq=100.0, ch_types="eeg")
+    _attach_1020_positions(info, names)
+    return info
+
+
+def _draw_topo(ax, data, info, vlim, cmap="viridis"):
+    return mne.viz.plot_topomap(
+        data, info, axes=ax, show=False, sensors=True, contours=4,
+        cmap=cmap, vlim=(-vlim, vlim), outlines="head",
+    )[0]
+
+
+def mean_over_tf(data_tfc, hl_tf):
+    """data (n_t,n_f,n_ch), hl (n_f,n_t) → (n_ch,) mean over cluster TF."""
+    return np.asarray(data_tfc, dtype=float)[hl_tf.T].mean(axis=0)
+
+
+def load_cond_tfc(avg_dir: Path):
+    """Grand-mean power per condition as (n_t, n_f, n_ch)."""
+    out = {}
+    for lab, g, c in COND_PANELS:
+        z = load_subject_avg(avg_dir, g, c)
+        # power (n_subj, n_ch, n_f, n_t) → (n_t, n_f, n_ch)
+        out[lab] = z["power"].mean(0).transpose(2, 1, 0)
+    return out
+
+
+def plot_tf_panel(ax, t_ft, highlight, times, freqs, vlim, title):
     extent = tf_extent(times, freqs)
     norm = Normalize(vmin=-vlim, vmax=vlim)
-    # faded background
     ax.imshow(
-        t_ft,
-        aspect="auto",
-        origin="lower",
-        extent=extent,
-        cmap="RdBu_r",
-        norm=norm,
-        interpolation="nearest",
-        alpha=FADE,
+        t_ft, aspect="auto", origin="lower", extent=extent,
+        cmap="viridis", norm=norm, interpolation="nearest", alpha=FADE,
     )
-    # opaque cluster region
     if highlight is not None and highlight.any():
         ax.imshow(
-            masked_where(~highlight, t_ft),
-            aspect="auto",
-            origin="lower",
-            extent=extent,
-            cmap="RdBu_r",
-            norm=norm,
-            interpolation="nearest",
-            alpha=1.0,
+            masked_where(~highlight, t_ft), aspect="auto", origin="lower",
+            extent=extent, cmap="viridis", norm=norm, interpolation="nearest",
         )
         ax.contour(
-            times,
-            freqs,
-            highlight.astype(float),
-            levels=[0.5],
-            colors="k",
-            linewidths=0.9,
-            origin="lower",
+            times, freqs, highlight.astype(float), levels=[0.5],
+            colors="k", linewidths=0.9, origin="lower",
         )
     ax.axvline(0, color="#272727", lw=0.6)
     ax.set_title(title, fontsize=8, loc="left")
@@ -152,13 +148,13 @@ def plot_one(ax, t_ft, highlight, times, freqs, vlim, title):
     return ax.images[-1] if ax.images else None
 
 
-def plot_contrast(fname, title, cluster_dir, fig_dir, times, freqs):
+def plot_contrast(fname, title, cluster_dir, fig_dir, times, freqs, conds, info):
     path = cluster_dir / fname
     if not path.is_file():
         print("skip missing", path)
         return
     z = np.load(path, allow_pickle=True)
-    t_obs_tf = np.asarray(z["t_obs_tf"], dtype=float)  # (n_t, n_f, n_ch)
+    t_obs_tf = np.asarray(z["t_obs_tf"], dtype=float)
     found = sig_clusters(z)
     stem_base = fig_dir / fname.replace(".npz", "")
 
@@ -166,10 +162,8 @@ def plot_contrast(fname, title, cluster_dir, fig_dir, times, freqs):
         t_ft = t_obs_tf.mean(axis=-1).T
         vlim = float(np.nanmax(np.abs(t_ft))) or 1.0
         fig, ax = plt.subplots(figsize=(5.2, 3.4), constrained_layout=True)
-        im = plot_one(ax, t_ft, None, times, freqs, vlim, f"{title} | n.s. (p ≥ {ALPHA})")
-        cbar = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
-        cbar.set_label("Mean t", fontsize=7)
-        cbar.ax.tick_params(labelsize=6)
+        im = plot_tf_panel(ax, t_ft, None, times, freqs, vlim, f"{title} | n.s.")
+        fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04).set_label("Mean t", fontsize=7)
         save_pub(fig, stem_base)
         plt.close(fig)
         print("wrote", stem_base, "(n.s.)")
@@ -181,15 +175,38 @@ def plot_contrast(fname, title, cluster_dir, fig_dir, times, freqs):
         vlim = float(np.nanmax(np.abs(t_ft))) or 1.0
         sign = "pos" if float(t_ft[hl].mean()) >= 0 else "neg"
         subtitle = (
-            f"{title} {sign} cluster {rank} | p={p:.4f} | "
+            f"{title} {sign} c{rank} | p={p:.4f} | "
             f"{t0 * 1e3:.0f}–{t1 * 1e3:.0f} ms | {f0:.0f}–{f1:.0f} Hz | "
             f"{n_ch} ch | {size} pts"
         )
-        fig, ax = plt.subplots(figsize=(5.2, 3.4), constrained_layout=True)
-        im = plot_one(ax, t_ft, hl, times, freqs, vlim, subtitle)
-        cbar = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+
+        fig = plt.figure(figsize=(8.8, 5.2))
+        gs = fig.add_gridspec(2, 1, height_ratios=[1.35, 1.0], hspace=0.42)
+        ax = fig.add_subplot(gs[0, 0])
+        im = plot_tf_panel(ax, t_ft, hl, times, freqs, vlim, subtitle)
+        cbar = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.02)
         cbar.set_label("Mean t", fontsize=7)
-        cbar.ax.tick_params(labelsize=6)
+        cbar.ax.tick_params(labelsize=5)
+
+        gs_t = gs[1, 0].subgridspec(1, 5, wspace=0.35)
+        axes_t = [fig.add_subplot(gs_t[0, i]) for i in range(5)]
+        cond_topos = {lab: mean_over_tf(conds[lab], hl) for lab, _, _ in COND_PANELS}
+        tmap = mean_over_tf(t_obs_tf, hl)
+        v_pow = max(float(np.nanmax(np.abs(v))) for v in cond_topos.values()) or 1.0
+        v_t = float(np.nanmax(np.abs(tmap))) or 1.0
+        ims = []
+        for ax_i, (lab, _, _) in zip(axes_t[:4], COND_PANELS):
+            ims.append(_draw_topo(ax_i, cond_topos[lab], info, v_pow))
+            ax_i.set_title(lab, fontsize=7)
+        im_t = _draw_topo(axes_t[4], tmap, info, v_t)
+        axes_t[4].set_title("t-map", fontsize=7)
+        c1 = fig.colorbar(ims[0], ax=axes_t[:4], fraction=0.04, pad=0.02)
+        c1.set_label("power", fontsize=6)
+        c1.ax.tick_params(labelsize=5)
+        c2 = fig.colorbar(im_t, ax=axes_t[4], fraction=0.08, pad=0.04)
+        c2.set_label("t", fontsize=6)
+        c2.ax.tick_params(labelsize=5)
+
         stem = stem_base if len(found) == 1 else Path(f"{stem_base}_c{rank}")
         save_pub(fig, stem)
         plt.close(fig)
@@ -200,6 +217,7 @@ def main() -> None:
     mpl.use("Agg")
     dirs = ensure_stage_dirs("expectation", "tf")
     cluster_dir = dirs["results"] / "cluster"
+    avg_dir = dirs["results"] / "subject_avg"
     fig_dir = dirs["figures"] / "cluster"
     meta_path = cluster_dir / "meta.npz"
     if not meta_path.is_file():
@@ -207,8 +225,11 @@ def main() -> None:
     meta = np.load(meta_path, allow_pickle=True)
     times = np.asarray(meta["times"], dtype=float)
     freqs = np.asarray(meta["freqs"], dtype=float)
+    ch_names = [str(c) for c in meta["ch_names"]]
+    info = make_info(ch_names)
+    conds = load_cond_tfc(avg_dir)
     for fname, title in CONTRASTS:
-        plot_contrast(fname, title, cluster_dir, fig_dir, times, freqs)
+        plot_contrast(fname, title, cluster_dir, fig_dir, times, freqs, conds, info)
 
 
 if __name__ == "__main__":

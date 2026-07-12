@@ -1,4 +1,4 @@
-"""Time-frequency helpers (Morlet TFR) for expectation/feedback stages."""
+"""Time-frequency helpers (Morlet / multitaper TFR) for expectation/feedback."""
 
 from __future__ import annotations
 
@@ -8,6 +8,8 @@ import numpy as np
 
 from config.paths import MARK_EXP_NEG, MARK_EXP_POS
 from utils.erp import event_keys_for_marker
+
+TFR_METHODS = ("morlet", "multitaper")
 
 
 def default_freqs(fmin: float = 2.0, fmax: float = 30.0, step: float = 1.0) -> np.ndarray:
@@ -44,12 +46,16 @@ def compute_tfr_power(
     freqs: np.ndarray,
     n_cycles: np.ndarray | None = None,
     n_jobs: int = 1,
+    method: str = "morlet",
+    time_bandwidth: float = 4.0,
 ):
-    """Single-trial Morlet power → EpochsTFR (n_ep, n_ch, n_freq, n_time)."""
+    """Single-trial TFR power → EpochsTFR (n_ep, n_ch, n_freq, n_time)."""
+    if method not in TFR_METHODS:
+        raise ValueError(f"unknown TFR method: {method}")
     if n_cycles is None:
         n_cycles = default_n_cycles(freqs)
-    return epochs.compute_tfr(
-        method="morlet",
+    kw = dict(
+        method=method,
         freqs=freqs,
         n_cycles=n_cycles,
         use_fft=True,
@@ -57,6 +63,9 @@ def compute_tfr_power(
         n_jobs=n_jobs,
         verbose="ERROR",
     )
+    if method == "multitaper":
+        kw["time_bandwidth"] = time_bandwidth
+    return epochs.compute_tfr(**kw)
 
 
 def baseline_and_crop_tfr(
@@ -93,29 +102,47 @@ def subject_tf_condition(
     tmin: float = -0.5,
     tmax: float = 3.0,
     n_jobs: int = 1,
+    keep_single: bool = True,
+    mean_policy: str = "baseline_then_average",
+    method: str = "morlet",
+    time_bandwidth: float = 4.0,
 ) -> dict | None:
     """TF for one marker.
 
-    - single: per-trial baseline → crop
-    - mean: trial-average first → baseline → crop (group-level policy)
+    mean_policy:
+      - baseline_then_average: per-trial BL → crop → mean over trials
+      - average_then_baseline: trial-average → BL → crop
+    method: morlet | multitaper
     """
+    if mean_policy not in ("baseline_then_average", "average_then_baseline"):
+        raise ValueError(f"unknown mean_policy: {mean_policy}")
+
     ep = prepare_epochs_tf(epochs, crop=crop, sfreq=sfreq)
     picked = epochs_by_marker(ep, marker)
     if picked is None:
         return None
-    power = compute_tfr_power(picked, freqs, n_jobs=n_jobs)
+    power = compute_tfr_power(
+        picked, freqs, n_jobs=n_jobs, method=method, time_bandwidth=time_bandwidth
+    )
+    n_trials = int(power.data.shape[0])
 
-    # single-trial: correct each trial
-    power_s = baseline_and_crop_tfr(power, baseline=baseline, mode=mode, tmin=tmin, tmax=tmax)
-    single, times, freqs_out, ch_names = tfr_to_arrays(power_s)
+    need_single = keep_single or mean_policy == "baseline_then_average"
+    single = times = freqs_out = ch_names = None
+    if need_single:
+        power_s = baseline_and_crop_tfr(power, baseline=baseline, mode=mode, tmin=tmin, tmax=tmax)
+        single, times, freqs_out, ch_names = tfr_to_arrays(power_s)
 
-    # subject mean: average trials, then baseline-correct
-    power_m = power.average()
-    power_m = baseline_and_crop_tfr(power_m, baseline=baseline, mode=mode, tmin=tmin, tmax=tmax)
-    mean, _, _, _ = tfr_to_arrays(power_m)
-    # AverageTFR data is (n_ch, n_freq, n_time) — drop leading dim if present
-    if mean.ndim == 4 and mean.shape[0] == 1:
-        mean = mean[0]
+    if mean_policy == "baseline_then_average":
+        mean = single.mean(axis=0)
+    else:
+        power_m = power.average()
+        power_m = baseline_and_crop_tfr(power_m, baseline=baseline, mode=mode, tmin=tmin, tmax=tmax)
+        mean, times, freqs_out, ch_names = tfr_to_arrays(power_m)
+        if mean.ndim == 4 and mean.shape[0] == 1:
+            mean = mean[0]
+
+    if not keep_single:
+        single = None
 
     return {
         "single": single,
@@ -123,8 +150,10 @@ def subject_tf_condition(
         "times": times,
         "freqs": freqs_out,
         "ch_names": ch_names,
-        "n_trials": int(single.shape[0]),
+        "n_trials": n_trials,
         "marker": int(marker),
+        "mean_policy": mean_policy,
+        "method": method,
     }
 
 

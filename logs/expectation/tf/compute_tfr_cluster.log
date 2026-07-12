@@ -82,3 +82,55 @@
 2026-07-11 20:30:12,972 INFO indep interaction (pos-neg) MDD vs HC
 2026-07-11 20:32:11,735 INFO interaction_pos_minus_neg: thr=1.988, 211 clusters, 1 p<0.05
 2026-07-11 20:32:11,744 INFO done → F:\ZJF_HLG\results\expectation\tf\cluster
+2026-07-11 20:55:04,080 INFO TF cluster n_perm=1000 shape=(t=351,f=29,ch=60) features=610740 quick=False
+2026-07-11 20:55:07,719 INFO adjacency space=(1740, 1740) nnz=14380
+2026-07-11 20:55:07,857 INFO 1samp MDD pos-neg n=48 X=(48, 351, 1740)
+2026-07-11 20:55:36,089 INFO MDD_pos_vs_neg: thr=2.012, 251 clusters, 0 p<0.05
+2026-07-11 20:55:36,219 INFO 1samp HC pos-neg n=40 X=(40, 351, 1740)
+2026-07-11 20:55:55,316 INFO HC_pos_vs_neg: thr=2.023, 238 clusters, 0 p<0.05
+2026-07-11 20:55:55,736 INFO 1samp valence main n=88
+2026-07-11 20:56:27,856 INFO valence_main: thr=1.988, 236 clusters, 0 p<0.05
+2026-07-11 20:56:28,261 INFO indep group main MDD vs HC
+2026-07-11 20:56:59,494 INFO group_main: thr=1.988, 149 clusters, 0 p<0.05
+2026-07-11 20:56:59,767 INFO indep interaction (pos-neg) MDD vs HC
+2026-07-11 20:57:30,476 INFO interaction_pos_minus_neg: thr=1.988, 185 clusters, 0 p<0.05
+2026-07-11 20:57:30,483 INFO done → F:\ZJF_HLG\results\expectation\tf\cluster
+2026-07-11 21:29:13,539 INFO TF cluster n_perm=1000 shape=(t=351,f=29,ch=60) features=610740 quick=False
+2026-07-11 21:29:15,097 INFO adjacency space=(1740, 1740) nnz=14380
+2026-07-11 21:29:15,233 INFO 1samp MDD pos-neg n=48 X=(48, 351, 1740)
+2026-07-11 21:29:44,707 INFO MDD_pos_vs_neg: thr=2.012, 910 clusters, 0 p<0.05
+2026-07-11 21:29:44,871 INFO 1samp HC pos-neg n=40 X=(40, 351, 1740)
+2026-07-11 21:30:07,992 INFO HC_pos_vs_neg: thr=2.023, 1098 clusters, 0 p<0.05
+2026-07-11 21:30:08,380 INFO 1samp valence main n=88
+2026-07-11 21:30:42,490 INFO valence_main: thr=1.988, 959 clusters, 0 p<0.05
+2026-07-11 21:30:42,930 INFO indep group main MDD vs HC
+2026-07-11 21:31:15,080 INFO group_main: thr=1.988, 702 clusters, 1 p<0.05
+2026-07-11 21:31:15,379 INFO indep interaction (pos-neg) MDD vs HC
+2026-07-11 21:31:48,624 INFO interaction_pos_minus_neg: thr=1.988, 926 clusters, 1 p<0.05
+2026-07-11 21:31:48,658 INFO done → F:\ZJF_HLG\results\expectation\tf\cluster
+2026-07-11 22:31:14,836 INFO TF cluster n_perm=1000 shape=(t=351,f=29,ch=60) features=610740 quick=False
+2026-07-11 22:31:16,400 INFO adjacency space=(1740, 1740) nnz=14380
+2026-07-11 22:31:16,626 INFO 1samp MDD pos-neg n=48 X=(48, 351, 1740)
+2026-07-11 22:31:41,606 INFO MDD_pos_vs_neg: thr=2.012, 240 clusters, 0 p<0.05
+2026-07-11 22:31:41,741 INFO 1samp HC pos-neg n=40 X=(40, 351, 1740)
+2026-07-11 22:32:00,864 INFO HC_pos_vs_neg: thr=2.023, 214 clusters, 0 p<0.05
+2026-07-11 22:32:01,258 INFO 1samp valence main n=88
+2026-07-11 22:32:33,107 INFO valence_main: thr=1.988, 264 clusters, 0 p<0.05
+2026-07-11 22:32:33,526 INFO indep group main MDD vs HC
+2026-07-11 22:33:03,177 INFO group_main: thr=1.988, 140 clusters, 1 p<0.05
+2026-07-11 22:33:03,470 INFO indep interaction (pos-neg) MDD vs HC
+2026-07-11 22:33:32,995 INFO interaction_pos_minus_neg: thr=1.988, 205 clusters, 1 p<0.05
+2026-07-11 22:33:33,003 INFO done → F:\ZJF_HLG\results\expectation\tf\cluster
+2026-07-11 22:36:15,415 INFO TF cluster n_perm=5000 shape=(t=351,f=29,ch=60) features=610740 quick=False
+2026-07-11 22:36:16,986 INFO adjacency space=(1740, 1740) nnz=14380
+2026-07-11 22:36:17,123 INFO 1samp MDD pos-neg n=48 X=(48, 351, 1740)
+2026-07-11 22:37:29,499 INFO MDD_pos_vs_neg: thr=2.012, 240 clusters, 0 p<0.05
+2026-07-11 22:37:29,633 INFO 1samp HC pos-neg n=40 X=(40, 351, 1740)
+2026-07-11 22:38:34,314 INFO HC_pos_vs_neg: thr=2.023, 214 clusters, 0 p<0.05
+2026-07-11 22:38:34,753 INFO 1samp valence main n=88
+2026-07-11 22:40:16,301 INFO valence_main: thr=1.988, 264 clusters, 0 p<0.05
+2026-07-11 22:40:16,718 INFO indep group main MDD vs HC
+2026-07-11 22:41:51,611 INFO group_main: thr=1.988, 140 clusters, 1 p<0.05
+2026-07-11 22:41:51,867 INFO indep interaction (pos-neg) MDD vs HC
+2026-07-11 22:43:29,098 INFO interaction_pos_minus_neg: thr=1.988, 205 clusters, 1 p<0.05
+2026-07-11 22:43:29,107 INFO done → F:\ZJF_HLG\results\expectation\tf\cluster

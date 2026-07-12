@@ -1,9 +1,16 @@
-"""Expectation time-frequency: single-trial + subject-average Morlet power.
+"""Expectation time-frequency: Morlet / multitaper power (± optional single-trial).
 
-Per subject: crop (-1, 4.5) → resample → Morlet TFR (keep trials)
-→ single: per-trial baseline → crop (-0.5, 3.0)
-→ subject mean: trial-average first → baseline → crop
-Saves single-trial NPZs and stacked subject means for group analyses.
+Per subject: crop → resample → TFR → subject mean (policy selectable)
+→ optional: also save single-trial NPZs (disk-heavy)
+
+mean_policy:
+  baseline_then_average  — per-trial BL, then average (default)
+  average_then_baseline  — average trials, then BL
+
+Run:
+  python src/expectation/tf/compute_tfr.py
+  python src/expectation/tf/compute_tfr.py --method multitaper
+  python src/expectation/tf/compute_tfr.py --mean-policy average_then_baseline --save-single
 """
 
 from __future__ import annotations
@@ -23,6 +30,7 @@ from config.paths import GROUPS, ensure_stage_dirs  # noqa: E402
 from utils.io import list_subjects, load_epochs  # noqa: E402
 from utils.tf import (  # noqa: E402
     COND_MARKERS,
+    TFR_METHODS,
     default_freqs,
     save_subject_single,
     subject_tf_condition,
@@ -30,16 +38,42 @@ from utils.tf import (  # noqa: E402
 
 CROP = (-1.0, 5)
 SFREQ = 100.0
-BASELINE = (-0.8, -0.2)
+BASELINE = (-0.4, -0.1)
 BASELINE_MODE = "logratio"
 TMIN, TMAX = -0.5, 3.0
 N_JOBS = -1
+TIME_BANDWIDTH = 4.0
+MEAN_POLICIES = ("baseline_then_average", "average_then_baseline")
 
 
 def _parse_args():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--quick", action="store_true", help="1 subject/group smoke test")
     p.add_argument("--n-jobs", type=int, default=N_JOBS)
+    p.add_argument(
+        "--save-single",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Save per-trial TFR NPZs under results/.../single/ (default: off)",
+    )
+    p.add_argument(
+        "--mean-policy",
+        choices=MEAN_POLICIES,
+        default="baseline_then_average",
+        help="How subject_avg is formed (default: baseline_then_average)",
+    )
+    p.add_argument(
+        "--method",
+        choices=TFR_METHODS,
+        default="morlet",
+        help="TFR method: morlet | multitaper (default: morlet)",
+    )
+    p.add_argument(
+        "--time-bandwidth",
+        type=float,
+        default=TIME_BANDWIDTH,
+        help="Multitaper time_bandwidth (ignored for morlet; default: 4.0)",
+    )
     return p.parse_args()
 
 
@@ -67,12 +101,16 @@ def main() -> None:
     freqs = default_freqs(2.0, 30.0, 1.0)
 
     log.info(
-        "TF crop=%s sfreq=%s baseline=%s mode=%s "
-        "single=per-trial-baseline mean=avg-then-baseline final=(%s,%s) freqs=%s..%s",
+        "TF method=%s time_bw=%s crop=%s sfreq=%s baseline=%s mode=%s "
+        "save_single=%s mean_policy=%s final=(%s,%s) freqs=%s..%s",
+        args.method,
+        args.time_bandwidth,
         CROP,
         SFREQ,
         BASELINE,
         BASELINE_MODE,
+        args.save_single,
+        args.mean_policy,
         TMIN,
         TMAX,
         freqs[0],
@@ -109,20 +147,26 @@ def main() -> None:
                     tmin=TMIN,
                     tmax=TMAX,
                     n_jobs=args.n_jobs,
+                    keep_single=args.save_single,
+                    mean_policy=args.mean_policy,
+                    method=args.method,
+                    time_bandwidth=args.time_bandwidth,
                 )
                 if res is None:
                     log.warning("%s missing cond %s", sid, cond)
                     ok = False
                     break
-                save_subject_single(single_root / g / f"{sid}_{cond}.npz", res, sid, cond)
+                if args.save_single:
+                    save_subject_single(single_root / g / f"{sid}_{cond}.npz", res, sid, cond)
                 subj_means[cond] = res["mean"]
                 times, freqs_out, ch_names = res["times"], res["freqs"], res["ch_names"]
+                shape_s = None if res["single"] is None else res["single"].shape
                 log.info(
                     "%s %s trials=%d single=%s mean=%s",
                     sid,
                     cond,
                     res["n_trials"],
-                    res["single"].shape,
+                    shape_s,
                     res["mean"].shape,
                 )
             if not ok:
@@ -144,8 +188,11 @@ def main() -> None:
         tmin=TMIN,
         tmax=TMAX,
         sfreq=SFREQ,
+        method=args.method,
+        time_bandwidth=args.time_bandwidth,
+        save_single=args.save_single,
         baseline_policy_single="per_trial",
-        baseline_policy_mean="average_then_baseline",
+        baseline_policy_mean=args.mean_policy,
         mdd_ids=np.array(ids["MDD"], dtype=object),
         hc_ids=np.array(ids["HC"], dtype=object),
     )
