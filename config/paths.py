@@ -18,6 +18,21 @@ DATA_FEEDBACK = {
     "HC": Path(r"F:\HLG\HLG_hc\EEG_social\5fb_ica_re"),
 }
 
+# Behavioral data (read-only E-Prime export; do not modify)
+BEHAVIOR_RAW = Path(r"F:\HLG\social_cue_valid3(1).xlsx")
+
+# EEG bad-epoch CSVs (1-based index into continuous kept-trial order)
+EEG_REMOVE = {
+    "expectation": {
+        "MDD": Path(r"F:\HLG\HLG_mdd\EEG_social\4remove"),
+        "HC": Path(r"F:\HLG\HLG_hc\EEG_social\4remove"),
+    },
+    "feedback": {
+        "MDD": Path(r"F:\HLG\HLG_mdd\EEG_social\5fb_remove"),
+        "HC": Path(r"F:\HLG\HLG_hc\EEG_social\5fb_remove"),
+    },
+}
+
 # ---------------------------------------------------------------------------
 # Project output roots
 # ---------------------------------------------------------------------------

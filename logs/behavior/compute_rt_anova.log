@@ -1,0 +1,36 @@
+2026-07-13 09:51:41,568 INFO Subjects=103 (MDD=54 HC=49)
+2026-07-13 09:51:41,569 INFO group: F(1, 100.8)=0.829  t=-0.911  p=0.3647  n.s.
+2026-07-13 09:51:41,569 INFO choice: F(1, 102.0)=2.164  t=-1.471  p=0.1444  n.s.
+2026-07-13 09:51:41,569 INFO group_x_choice: F(1, 96.3)=4.126  t=2.031  p=0.04498  *
+2026-07-13 09:51:41,569 INFO Wrote rt_subject_means.csv | rt_anova.csv | rt_descriptives.csv
+2026-07-13 09:57:32,006 INFO Filter: in_eeg_expectation only
+2026-07-13 09:57:32,136 INFO Subjects=88 (MDD=48 HC=40)
+2026-07-13 09:57:32,136 INFO group: F(1, 86.0)=0.349  t=-0.591  p=0.5563  n.s.
+2026-07-13 09:57:32,137 INFO choice: F(1, 87.0)=1.214  t=-1.102  p=0.2735  n.s.
+2026-07-13 09:57:32,137 INFO group_x_choice: F(1, 83.8)=4.494  t=2.120  p=0.03697  *
+2026-07-13 09:57:32,138 INFO Wrote rt_subject_means.csv | rt_anova.csv | rt_descriptives.csv
+2026-07-13 10:06:13,264 INFO Subjects=103 (MDD=54 HC=49)  pingouin=0.6.0
+2026-07-13 10:06:13,264 INFO group: F(1, 101.0)=0.818  p=0.368  np2=0.008  n.s.
+2026-07-13 10:06:13,265 INFO choice: F(1, 101.0)=2.228  p=0.1387  np2=0.022  n.s.
+2026-07-13 10:06:13,265 INFO Interaction: F(1, 101.0)=4.001  p=0.04817  np2=0.038  *
+2026-07-13 10:06:13,265 INFO Wrote rt_subject_means.csv | rt_anova.csv | rt_descriptives.csv
+2026-07-13 10:07:20,254 INFO Filter: in_eeg_expectation only
+2026-07-13 10:07:20,639 INFO Subjects=88 (MDD=48 HC=40)  pingouin=0.6.0
+2026-07-13 10:07:20,639 INFO group: F(1, 86.0)=0.337  p=0.5631  np2=0.004  n.s.
+2026-07-13 10:07:20,639 INFO choice: F(1, 86.0)=1.259  p=0.2649  np2=0.014  n.s.
+2026-07-13 10:07:20,640 INFO Interaction: F(1, 86.0)=4.223  p=0.04291  np2=0.047  *
+2026-07-13 10:07:20,640 INFO Wrote rt_subject_means.csv | rt_anova.csv | rt_descriptives.csv
+2026-07-13 10:09:39,977 INFO Filter: in_eeg_expectation only  (7931 → 6807 trials)
+2026-07-13 10:09:39,978 INFO Filter: drop eeg_rejected_expectation  (6807 → 6277 trials, dropped 530)
+2026-07-13 10:09:40,126 INFO Subjects=88 (MDD=48 HC=40)  pingouin=0.6.0
+2026-07-13 10:09:40,126 INFO group: F(1, 86.0)=0.339  p=0.562  np2=0.004  n.s.
+2026-07-13 10:09:40,126 INFO choice: F(1, 86.0)=1.315  p=0.2546  np2=0.015  n.s.
+2026-07-13 10:09:40,126 INFO Interaction: F(1, 86.0)=4.401  p=0.03885  np2=0.049  *
+2026-07-13 10:09:40,126 INFO Wrote rt_subject_means.csv | rt_anova.csv | rt_descriptives.csv
+2026-07-13 10:10:00,793 INFO Filter: in_eeg_expectation only  (7931 → 6807 trials)
+2026-07-13 10:10:00,796 INFO Filter: drop eeg_rejected_expectation  (6807 → 6277 trials, dropped 530)
+2026-07-13 10:10:00,939 INFO Subjects=88 (MDD=48 HC=40)  pingouin=0.6.0
+2026-07-13 10:10:00,939 INFO group: F(1, 86.0)=0.339  p=0.562  np2=0.004  n.s.
+2026-07-13 10:10:00,939 INFO choice: F(1, 86.0)=1.315  p=0.2546  np2=0.015  n.s.
+2026-07-13 10:10:00,939 INFO Interaction: F(1, 86.0)=4.401  p=0.03885  np2=0.049  *
+2026-07-13 10:10:00,939 INFO Wrote rt_subject_means.csv | rt_anova.csv | rt_descriptives.csv

@@ -1,0 +1,16 @@
+2026-07-12 21:29:26,170 INFO Reading F:\HLG\social_cue_valid3(1).xlsx
+2026-07-12 21:29:26,869 INFO Raw rows=7931 subjects=103
+2026-07-12 21:29:26,903 INFO Wrote F:\ZJF_HLG\results\behavior\behavior_clean.csv rows=7931 subjects=103 rated=2140 eeg_exp=88 eeg_fb=86
+2026-07-12 21:29:26,903 INFO Behavior-only (no EEG): HC209, HC233, HC251, HC254, HC255, HC258, HC259, HC260, MDD031, MDD039, MDD041, MDD081, MDD089
+2026-07-12 21:34:35,951 INFO Reading F:\HLG\social_cue_valid3(1).xlsx
+2026-07-12 21:34:36,667 INFO Raw rows=7931 subjects=103
+2026-07-12 21:34:36,800 INFO Wrote F:\ZJF_HLG\results\behavior\behavior_clean.csv rows=7931 subjects=103 trial_number=1..N/subject eeg_rej_exp=530 eeg_rej_fb=596
+2026-07-12 21:34:36,800 INFO Behavior-only (no EEG): HC209, HC233, HC251, HC254, HC255, HC258, HC259, HC260, MDD031, MDD039, MDD041, MDD081, MDD089
+2026-07-12 21:35:03,943 INFO Reading F:\HLG\social_cue_valid3(1).xlsx
+2026-07-12 21:35:04,652 INFO Raw rows=7931 subjects=103
+2026-07-12 21:35:04,784 INFO Wrote F:\ZJF_HLG\results\behavior\behavior_clean.csv rows=7931 subjects=103 trial_number=1..N/subject eeg_rej_exp=530 eeg_rej_fb=596
+2026-07-12 21:35:04,784 INFO Behavior-only (no EEG): HC209, HC233, HC251, HC254, HC255, HC258, HC259, HC260, MDD031, MDD039, MDD041, MDD081, MDD089
+2026-07-13 10:31:39,303 INFO Reading F:\HLG\social_cue_valid3(1).xlsx
+2026-07-13 10:31:42,244 INFO Raw rows=7931 subjects=103
+2026-07-13 10:32:20,975 INFO Wrote F:\ZJF_HLG\results\behavior\behavior_clean.csv rows=7931 subjects=103 trial_number=1..N/subject eeg_rej_exp=530 eeg_rej_fb=596
+2026-07-13 10:32:20,976 INFO Behavior-only (no EEG): HC209, HC233, HC251, HC254, HC255, HC258, HC259, HC260, MDD031, MDD039, MDD041, MDD081, MDD089

@@ -1,0 +1,18 @@
+2026-07-13 10:11:35,504 INFO Filter: in_eeg_expectation only  (7931 → 6807 trials)
+2026-07-13 10:11:35,506 INFO Filter: drop eeg_rejected_expectation  (6807 → 6277 trials, dropped 530)
+2026-07-13 10:11:35,634 INFO Subjects=88 (MDD=48 HC=40)  pingouin=0.6.0
+2026-07-13 10:11:35,634 INFO HC: mean prop_positive=0.616  SEM=0.031  n=40
+2026-07-13 10:11:35,634 INFO MDD: mean prop_positive=0.460  SEM=0.036  n=48
+2026-07-13 10:11:35,634 INFO HC_vs_MDD: t=3.257  p=0.001612  *
+2026-07-13 10:11:35,635 INFO HC_vs_chance: t=3.693  p=0.0006784  *
+2026-07-13 10:11:35,635 INFO MDD_vs_chance: t=-1.103  p=0.2755  n.s.
+2026-07-13 10:11:35,635 INFO Wrote choice_prop_subject.csv | choice_prop_descriptives.csv | choice_prop_tests.csv
+2026-07-13 10:13:03,043 INFO Filter: in_eeg_expectation only  (7931 → 6807 trials)
+2026-07-13 10:13:03,045 INFO Filter: drop eeg_rejected_expectation  (6807 → 6277 trials, dropped 530)
+2026-07-13 10:13:03,403 INFO Subjects=88 (MDD=48 HC=40)  pingouin=0.6.0
+2026-07-13 10:13:03,404 INFO HC: mean prop_positive=0.616  SEM=0.031  n=40
+2026-07-13 10:13:03,404 INFO MDD: mean prop_positive=0.460  SEM=0.036  n=48
+2026-07-13 10:13:03,404 INFO HC_vs_MDD: t=3.257  p=0.001612  *
+2026-07-13 10:13:03,404 INFO HC_vs_chance: t=3.693  p=0.0006784  *
+2026-07-13 10:13:03,405 INFO MDD_vs_chance: t=-1.103  p=0.2755  n.s.
+2026-07-13 10:13:03,405 INFO Wrote choice_prop_subject.csv | choice_prop_descriptives.csv | choice_prop_tests.csv

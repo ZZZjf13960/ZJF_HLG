@@ -68,6 +68,33 @@ def subject_condition_data(
     return out
 
 
+def subject_single_trial_data(
+    epochs,
+    markers: tuple[int, int] = (MARK_EXP_POS, MARK_EXP_NEG),
+    baseline: tuple[float, float] = (-0.2, 0.0),
+    sfreq: float = 200.0,
+    tmin: float = -0.2,
+    tmax: float = 2.5,
+    min_trials: int = 10,
+) -> dict[str, np.ndarray] | None:
+    """Return pos/neg single-trial arrays (n_trials, n_ch, n_times), or None if sparse."""
+    epochs = prepare_epochs(epochs, baseline=baseline, sfreq=sfreq, tmin=tmin, tmax=tmax)
+    out: dict[str, np.ndarray] = {}
+    for lab, mk in zip(("pos", "neg"), markers):
+        keys = event_keys_for_marker(epochs.event_id, mk)
+        if not keys:
+            return None
+        picked = epochs[keys]
+        if len(picked) < min_trials:
+            return None
+        out[lab] = picked.get_data(copy=False)  # (n_trials, n_ch, n_times)
+    out["times"] = epochs.times.copy()
+    out["ch_names"] = list(epochs.ch_names)
+    out["n_pos"] = np.array(out["pos"].shape[0])
+    out["n_neg"] = np.array(out["neg"].shape[0])
+    return out
+
+
 def _attach_1020_positions(info, ch_names: list[str] | None = None):
     """Write standard_1020 locs into info (set_montage crashes on this machine)."""
     import mne
