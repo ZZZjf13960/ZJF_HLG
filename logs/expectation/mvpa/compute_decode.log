@@ -155,3 +155,109 @@
 2026-07-12 21:18:01,636 INFO cluster indep group main MDD vs HC
 2026-07-12 21:18:02,556 INFO group_main: thr=1.994, 7 clusters, 0 p<0.05
 2026-07-12 21:18:02,556 INFO done → F:\ZJF_HLG\results\expectation\mvpa
+2026-07-13 11:12:34,997 INFO params prep={'baseline': (-0.2, 0.0), 'sfreq': 200.0, 'tmin': -0.2, 'tmax': 2.5, 'min_trials': 10} decode={'k': 4, 'n_pseudo': 50, 'n_splits': 5, 'seed': 42, 'n_jobs': 1} n_perm=5000 quick=False
+2026-07-13 11:12:34,997 INFO MDD: 48 files
+2026-07-13 11:12:45,191 INFO MDD MDD001 n_pos=49 n_neg=22 mean_auc=0.451
+2026-07-13 11:12:53,098 INFO MDD MDD003 n_pos=14 n_neg=43 mean_auc=0.475
+2026-07-13 11:14:09,875 INFO params prep={'baseline': (-0.2, 0.0), 'sfreq': 200.0, 'tmin': -0.2, 'tmax': 2.5, 'min_trials': 10} decode={'k': 4, 'n_pseudo': 50, 'n_splits': 5, 'seed': 42, 'n_jobs': 1} n_perm=5000 quick=False
+2026-07-13 11:14:09,875 INFO MDD: 48 files
+2026-07-13 11:15:14,168 INFO params prep={'baseline': (-0.2, 0.0), 'sfreq': 200.0, 'tmin': -0.2, 'tmax': 2.5, 'min_trials': 10} decode={'k': 4, 'n_pseudo': 100, 'n_splits': 5, 'seed': 42, 'n_jobs': 20} n_perm=5000 quick=False
+2026-07-13 11:15:14,168 INFO MDD: 48 files
+2026-07-13 11:15:22,625 INFO MDD MDD001 n_pos=49 n_neg=22 mean_auc=0.496
+2026-07-13 11:15:25,633 INFO MDD MDD003 n_pos=14 n_neg=43 mean_auc=0.478
+2026-07-13 11:15:28,895 INFO MDD MDD005 n_pos=40 n_neg=35 mean_auc=0.475
+2026-07-13 11:15:31,213 INFO MDD skip MDD007 (missing/sparse trials)
+2026-07-13 11:15:36,437 INFO MDD MDD011 n_pos=68 n_neg=13 mean_auc=0.357
+2026-07-13 11:15:40,861 INFO MDD MDD012 n_pos=32 n_neg=28 mean_auc=0.413
+2026-07-13 11:15:46,322 INFO MDD MDD016 n_pos=50 n_neg=28 mean_auc=0.547
+2026-07-13 11:15:51,624 INFO MDD MDD017 n_pos=55 n_neg=15 mean_auc=0.687
+2026-07-13 11:15:56,704 INFO MDD MDD020 n_pos=55 n_neg=15 mean_auc=0.727
+2026-07-13 11:16:01,765 INFO MDD MDD021 n_pos=33 n_neg=31 mean_auc=0.609
+2026-07-13 11:16:06,605 INFO MDD MDD022 n_pos=49 n_neg=26 mean_auc=0.279
+2026-07-13 11:16:12,139 INFO MDD MDD025 n_pos=36 n_neg=43 mean_auc=0.634
+2026-07-13 11:16:17,221 INFO MDD MDD026 n_pos=26 n_neg=44 mean_auc=0.473
+2026-07-13 11:16:20,197 INFO MDD skip MDD027 (missing/sparse trials)
+2026-07-13 11:16:25,976 INFO MDD MDD030 n_pos=47 n_neg=36 mean_auc=0.470
+2026-07-13 11:16:31,741 INFO MDD MDD032 n_pos=31 n_neg=33 mean_auc=0.418
+2026-07-13 11:16:37,717 INFO MDD MDD033 n_pos=21 n_neg=45 mean_auc=0.321
+2026-07-13 11:16:40,910 INFO MDD skip MDD034 (missing/sparse trials)
+2026-07-13 11:16:41,802 INFO MDD skip MDD035 (missing/sparse trials)
+2026-07-13 11:16:45,661 INFO MDD skip MDD037 (missing/sparse trials)
+2026-07-13 11:16:54,613 INFO MDD MDD038 n_pos=38 n_neg=36 mean_auc=0.603
+2026-07-13 11:17:14,596 INFO MDD MDD043 n_pos=19 n_neg=59 mean_auc=0.600
+2026-07-13 11:17:26,376 INFO MDD MDD046 n_pos=26 n_neg=36 mean_auc=0.334
+2026-07-13 11:17:31,989 INFO MDD MDD047 n_pos=43 n_neg=37 mean_auc=0.581
+2026-07-13 11:17:38,238 INFO MDD MDD050 n_pos=26 n_neg=62 mean_auc=0.318
+2026-07-13 11:17:44,046 INFO MDD MDD054 n_pos=18 n_neg=48 mean_auc=0.287
+2026-07-13 11:17:55,008 INFO MDD skip MDD056 (missing/sparse trials)
+2026-07-13 11:18:06,094 INFO MDD MDD059 n_pos=25 n_neg=35 mean_auc=0.553
+2026-07-13 11:18:12,064 INFO MDD MDD062 n_pos=37 n_neg=36 mean_auc=0.488
+2026-07-13 11:18:26,347 INFO MDD MDD063 n_pos=67 n_neg=26 mean_auc=0.223
+2026-07-13 11:18:31,823 INFO MDD MDD064 n_pos=57 n_neg=14 mean_auc=0.477
+2026-07-13 11:18:39,202 INFO MDD MDD066 n_pos=17 n_neg=55 mean_auc=0.436
+2026-07-13 11:18:47,250 INFO MDD MDD067 n_pos=26 n_neg=46 mean_auc=0.492
+2026-07-13 11:18:52,425 INFO MDD MDD068 n_pos=53 n_neg=20 mean_auc=0.672
+2026-07-13 11:18:59,797 INFO MDD skip MDD070 (missing/sparse trials)
+2026-07-13 11:19:05,566 INFO MDD MDD071 n_pos=31 n_neg=46 mean_auc=0.284
+2026-07-13 11:19:08,351 INFO MDD skip MDD075 (missing/sparse trials)
+2026-07-13 11:19:13,710 INFO MDD MDD077 n_pos=48 n_neg=28 mean_auc=0.588
+2026-07-13 11:19:23,285 INFO MDD MDD078 n_pos=30 n_neg=41 mean_auc=0.433
+2026-07-13 11:19:29,029 INFO MDD MDD079 n_pos=57 n_neg=27 mean_auc=0.443
+2026-07-13 11:19:31,271 INFO MDD skip MDD080 (missing/sparse trials)
+2026-07-13 11:19:40,133 INFO MDD MDD083 n_pos=40 n_neg=38 mean_auc=0.615
+2026-07-13 11:19:48,268 INFO MDD MDD084 n_pos=36 n_neg=46 mean_auc=0.531
+2026-07-13 11:19:55,350 INFO MDD MDD087 n_pos=38 n_neg=36 mean_auc=0.558
+2026-07-13 11:19:59,887 INFO MDD MDD088 n_pos=31 n_neg=26 mean_auc=0.617
+2026-07-13 11:20:06,517 INFO MDD MDD093 n_pos=67 n_neg=12 mean_auc=0.432
+2026-07-13 11:20:24,822 INFO MDD skip MDD094 (missing/sparse trials)
+2026-07-13 11:20:33,695 INFO MDD skip MDD095 (missing/sparse trials)
+2026-07-13 11:20:33,709 INFO MDD kept 37 skipped 11
+2026-07-13 11:20:33,710 INFO HC: 40 files
+2026-07-13 11:20:44,461 INFO HC HC202 n_pos=34 n_neg=45 mean_auc=0.540
+2026-07-13 11:20:49,446 INFO HC HC204 n_pos=30 n_neg=40 mean_auc=0.572
+2026-07-13 11:20:54,723 INFO HC HC205 n_pos=47 n_neg=47 mean_auc=0.328
+2026-07-13 11:21:05,129 INFO HC HC207 n_pos=56 n_neg=21 mean_auc=0.485
+2026-07-13 11:21:11,346 INFO HC HC210 n_pos=64 n_neg=14 mean_auc=0.455
+2026-07-13 11:21:19,625 INFO HC HC211 n_pos=35 n_neg=31 mean_auc=0.433
+2026-07-13 11:21:30,670 INFO HC HC212 n_pos=37 n_neg=42 mean_auc=0.546
+2026-07-13 11:21:38,319 INFO HC HC213 n_pos=56 n_neg=17 mean_auc=0.564
+2026-07-13 11:21:43,673 INFO HC HC214 n_pos=46 n_neg=32 mean_auc=0.596
+2026-07-13 11:21:49,236 INFO HC HC215 n_pos=62 n_neg=16 mean_auc=0.647
+2026-07-13 11:21:55,734 INFO HC skip HC216 (missing/sparse trials)
+2026-07-13 11:22:06,907 INFO HC HC217 n_pos=60 n_neg=21 mean_auc=0.643
+2026-07-13 11:22:11,879 INFO HC HC219 n_pos=52 n_neg=11 mean_auc=0.530
+2026-07-13 11:22:18,043 INFO HC HC220 n_pos=37 n_neg=39 mean_auc=0.471
+2026-07-13 11:22:22,919 INFO HC skip HC221 (missing/sparse trials)
+2026-07-13 11:22:45,639 INFO HC HC222 n_pos=48 n_neg=24 mean_auc=0.305
+2026-07-13 11:22:59,109 INFO HC HC223 n_pos=25 n_neg=43 mean_auc=0.424
+2026-07-13 11:23:04,457 INFO HC HC224 n_pos=22 n_neg=54 mean_auc=0.345
+2026-07-13 11:23:11,297 INFO HC HC225 n_pos=51 n_neg=31 mean_auc=0.306
+2026-07-13 11:23:21,102 INFO HC HC226 n_pos=36 n_neg=26 mean_auc=0.431
+2026-07-13 11:23:26,238 INFO HC HC227 n_pos=32 n_neg=42 mean_auc=0.700
+2026-07-13 11:23:31,806 INFO HC HC228 n_pos=28 n_neg=54 mean_auc=0.635
+2026-07-13 11:23:39,360 INFO HC HC229 n_pos=35 n_neg=23 mean_auc=0.461
+2026-07-13 11:23:43,629 INFO HC HC230 n_pos=44 n_neg=33 mean_auc=0.673
+2026-07-13 11:23:48,489 INFO HC HC232 n_pos=45 n_neg=18 mean_auc=0.411
+2026-07-13 11:23:53,044 INFO HC HC235 n_pos=14 n_neg=40 mean_auc=0.574
+2026-07-13 11:24:00,730 INFO HC HC236 n_pos=46 n_neg=27 mean_auc=0.546
+2026-07-13 11:24:20,192 INFO HC HC237 n_pos=62 n_neg=18 mean_auc=0.526
+2026-07-13 11:24:28,332 INFO HC HC238 n_pos=53 n_neg=13 mean_auc=0.604
+2026-07-13 11:24:33,803 INFO HC HC239 n_pos=50 n_neg=29 mean_auc=0.565
+2026-07-13 11:24:37,094 INFO HC skip HC240 (missing/sparse trials)
+2026-07-13 11:24:49,360 INFO HC HC241 n_pos=51 n_neg=27 mean_auc=0.582
+2026-07-13 11:25:14,371 INFO HC HC242 n_pos=69 n_neg=12 mean_auc=0.569
+2026-07-13 11:25:21,453 INFO HC HC244 n_pos=30 n_neg=42 mean_auc=0.359
+2026-07-13 11:25:30,394 INFO HC HC245 n_pos=25 n_neg=56 mean_auc=0.529
+2026-07-13 11:25:32,490 INFO HC skip HC250 (missing/sparse trials)
+2026-07-13 11:25:41,814 INFO HC HC252 n_pos=49 n_neg=11 mean_auc=0.691
+2026-07-13 11:25:46,857 INFO HC HC253 n_pos=22 n_neg=48 mean_auc=0.401
+2026-07-13 11:25:51,455 INFO HC HC256 n_pos=28 n_neg=27 mean_auc=0.315
+2026-07-13 11:25:57,409 INFO HC HC257 n_pos=46 n_neg=33 mean_auc=0.527
+2026-07-13 11:25:57,437 INFO HC kept 36 skipped 4
+2026-07-13 11:25:57,463 INFO cluster 1samp MDD vs chance n=37
+2026-07-13 11:25:57,501 INFO MDD vs chance: thr=1.688, 0 clusters, 0 p<0.05
+2026-07-13 11:25:57,501 INFO cluster 1samp HC vs chance n=36
+2026-07-13 11:25:58,227 INFO HC vs chance: thr=1.690, 8 clusters, 0 p<0.05
+2026-07-13 11:25:58,227 INFO cluster indep group main MDD vs HC
+2026-07-13 11:25:59,162 INFO group_main: thr=1.994, 10 clusters, 0 p<0.05
+2026-07-13 11:25:59,162 INFO done → F:\ZJF_HLG\results\expectation\mvpa

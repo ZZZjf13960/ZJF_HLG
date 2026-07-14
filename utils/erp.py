@@ -6,7 +6,10 @@ from pathlib import Path
 
 import numpy as np
 
-from config.paths import MARK_EXP_NEG, MARK_EXP_POS
+from config.paths import FEEDBACK_MARKERS, MARK_EXP_NEG, MARK_EXP_POS
+
+# Feedback condition keys aligned with FEEDBACK_MARKERS order
+FB_COND_KEYS = ("c188", "c189", "c198", "c199")
 
 
 def event_keys_for_marker(event_id: dict, marker: int) -> list[str]:
@@ -95,6 +98,48 @@ def subject_single_trial_data(
     return out
 
 
+def subject_feedback_congruency_trials(
+    epochs,
+    markers: tuple[int, int, int, int] = FEEDBACK_MARKERS,
+    baseline: tuple[float, float] = (-0.2, 0.0),
+    sfreq: float = 200.0,
+    tmin: float = -0.2,
+    tmax: float = 2.5,
+    min_trials: int = 10,
+) -> dict[str, np.ndarray] | None:
+    """Pool feedback markers into cong (188+199) vs conf (189+198) trials.
+
+    Returns cong/conf arrays (n_trials, n_ch, n_times), or None if any raw
+    marker is missing or pooled class has fewer than ``min_trials``.
+    """
+    epochs = prepare_epochs(epochs, baseline=baseline, sfreq=sfreq, tmin=tmin, tmax=tmax)
+    by_mk: dict[str, np.ndarray] = {}
+    for lab, mk in zip(FB_COND_KEYS, markers):
+        keys = event_keys_for_marker(epochs.event_id, mk)
+        if not keys:
+            return None
+        picked = epochs[keys]
+        if len(picked) == 0:
+            return None
+        by_mk[lab] = picked.get_data(copy=False)
+    cong = np.concatenate([by_mk["c188"], by_mk["c199"]], axis=0)
+    conf = np.concatenate([by_mk["c189"], by_mk["c198"]], axis=0)
+    if cong.shape[0] < min_trials or conf.shape[0] < min_trials:
+        return None
+    return {
+        "cong": cong,
+        "conf": conf,
+        "times": epochs.times.copy(),
+        "ch_names": list(epochs.ch_names),
+        "n_cong": np.array(cong.shape[0]),
+        "n_conf": np.array(conf.shape[0]),
+        "n_c188": np.array(by_mk["c188"].shape[0]),
+        "n_c189": np.array(by_mk["c189"].shape[0]),
+        "n_c198": np.array(by_mk["c198"].shape[0]),
+        "n_c199": np.array(by_mk["c199"].shape[0]),
+    }
+
+
 def _attach_1020_positions(info, ch_names: list[str] | None = None):
     """Write standard_1020 locs into info (set_montage crashes on this machine)."""
     import mne
@@ -180,3 +225,78 @@ def stack_group(
         ch_names,
         ids,
     )
+
+
+def subject_feedback_condition_data(
+    epochs,
+    markers: tuple[int, int, int, int] = FEEDBACK_MARKERS,
+    baseline: tuple[float, float] = (-0.2, 0.0),
+    sfreq: float = 200.0,
+    tmin: float = -0.2,
+    tmax: float = 2.5,
+) -> dict[str, np.ndarray] | None:
+    """Return c188/c189/c198/c199 arrays (n_channels, n_times), or None if missing."""
+    epochs = prepare_epochs(epochs, baseline=baseline, sfreq=sfreq, tmin=tmin, tmax=tmax)
+    out: dict[str, np.ndarray] = {}
+    for lab, mk in zip(FB_COND_KEYS, markers):
+        evk = condition_evoked(epochs, mk)
+        if evk is None:
+            return None
+        out[lab] = evk.get_data()  # (n_chan, n_times)
+    out["times"] = epochs.times.copy()
+    out["ch_names"] = list(epochs.ch_names)
+    return out
+
+
+def _feedback_trial_counts(epochs, markers: tuple[int, ...] = FEEDBACK_MARKERS) -> dict[str, int]:
+    """Return trial count per FB_COND_KEYS."""
+    out: dict[str, int] = {}
+    for lab, mk in zip(FB_COND_KEYS, markers):
+        keys = event_keys_for_marker(epochs.event_id, mk)
+        out[lab] = len(epochs[keys]) if keys else 0
+    return out
+
+
+def _missing_feedback_conds(epochs, markers: tuple[int, ...] = FEEDBACK_MARKERS) -> list[str]:
+    """Return FB_COND_KEYS that have no trials in epochs."""
+    return [lab for lab, n in _feedback_trial_counts(epochs, markers).items() if n == 0]
+
+
+def stack_group_feedback(
+    subject_paths: list[Path],
+    load_fn,
+    log=None,
+    **prep_kw,
+) -> tuple[dict[str, np.ndarray], np.ndarray, list[str], list[str]]:
+    """Load feedback subjects → conds dict (n_subj, n_times, n_chan), times, ch, ids.
+
+    Subjects missing any of the four conditions are skipped (optional `log` warns).
+    """
+    lists: dict[str, list] = {k: [] for k in FB_COND_KEYS}
+    ids: list[str] = []
+    times, ch_names = None, None
+    for path in subject_paths:
+        sid = path.stem
+        epochs = load_fn(path)
+        data = subject_feedback_condition_data(epochs, **prep_kw)
+        if data is None:
+            if log is not None:
+                miss = _missing_feedback_conds(epochs)
+                log.warning(
+                    "%s missing cond %s",
+                    sid,
+                    ",".join(miss) if miss else "?",
+                )
+            continue
+        ntr = _feedback_trial_counts(epochs)
+        for k in FB_COND_KEYS:
+            lists[k].append(data[k].T)  # (n_times, n_chan)
+            if log is not None:
+                log.info("%s %s trials=%d erp=%s", sid, k, ntr[k], data[k].shape)
+        ids.append(sid)
+        times = data["times"]
+        ch_names = data["ch_names"]
+    if not ids:
+        raise RuntimeError("No subjects with all four feedback conditions")
+    conds = {k: np.stack(lists[k]) for k in FB_COND_KEYS}
+    return conds, times, ch_names, ids

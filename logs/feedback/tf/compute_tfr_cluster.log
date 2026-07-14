@@ -1,0 +1,69 @@
+2026-07-13 14:09:51,375 INFO TF cluster n_perm=50 shape=(t=351,f=29,ch=60) quick=True
+2026-07-13 14:09:52,894 INFO adjacency space=(1740, 1740) nnz=14380
+2026-07-13 14:09:52,903 INFO 1samp MDD cong_vs_conf n=2
+2026-07-13 14:09:52,981 INFO MDD_cong_vs_conf: thr=12.706, 0 clusters, 0 p<0.05
+2026-07-13 14:09:52,987 INFO 1samp HC cong_vs_conf n=2
+2026-07-13 14:10:19,710 INFO HC_cong_vs_conf: thr=12.706, 11930 clusters, 0 p<0.05
+2026-07-13 14:10:20,398 INFO 1samp congruency_main n=4
+2026-07-13 14:10:20,545 INFO congruency_main: thr=3.182, 0 clusters, 0 p<0.05
+2026-07-13 14:10:20,563 INFO indep group_main_cong
+2026-07-13 14:10:20,640 INFO group_main_cong: thr=4.303, 0 clusters, 0 p<0.05
+2026-07-13 14:10:20,651 INFO indep interaction_cong_minus_conf
+2026-07-13 14:10:20,733 INFO interaction_cong_minus_conf: thr=4.303, 0 clusters, 0 p<0.05
+2026-07-13 14:10:20,742 INFO 1samp MDD fbpos_vs_fbneg n=2
+2026-07-13 14:10:20,789 INFO MDD_fbpos_vs_fbneg: thr=12.706, 0 clusters, 0 p<0.05
+2026-07-13 14:10:20,798 INFO 1samp HC fbpos_vs_fbneg n=2
+2026-07-13 14:10:45,437 INFO HC_fbpos_vs_fbneg: thr=12.706, 12479 clusters, 0 p<0.05
+2026-07-13 14:10:46,173 INFO 1samp fb_valence_main n=4
+2026-07-13 14:10:46,226 INFO fb_valence_main: thr=3.182, 0 clusters, 0 p<0.05
+2026-07-13 14:10:46,243 INFO indep group_main_fb
+2026-07-13 14:10:46,323 INFO group_main_fb: thr=4.303, 0 clusters, 0 p<0.05
+2026-07-13 14:10:46,335 INFO indep interaction_fbpos_minus_fbneg
+2026-07-13 14:10:46,412 INFO interaction_fbpos_minus_fbneg: thr=4.303, 0 clusters, 0 p<0.05
+2026-07-13 14:10:46,415 INFO done → F:\ZJF_HLG\results\feedback\tf\cluster
+2026-07-13 14:24:59,997 INFO TF cluster n_perm=5000 shape=(t=351,f=29,ch=60) quick=False
+2026-07-13 14:25:03,603 INFO adjacency space=(1740, 1740) nnz=14380
+2026-07-13 14:25:03,739 INFO 1samp MDD cong_vs_conf n=46
+2026-07-13 14:25:03,995 INFO MDD_cong_vs_conf: thr=2.014, 0 clusters, 0 p<0.05
+2026-07-13 14:25:04,113 INFO 1samp HC cong_vs_conf n=39
+2026-07-13 14:26:42,735 INFO HC_cong_vs_conf: thr=2.024, 988 clusters, 0 p<0.05
+2026-07-13 14:26:43,091 INFO 1samp congruency_main n=85
+2026-07-13 14:26:43,478 INFO congruency_main: thr=1.989, 0 clusters, 0 p<0.05
+2026-07-13 14:26:43,772 INFO indep group_main_cong
+2026-07-13 14:26:44,221 INFO group_main_cong: thr=1.989, 0 clusters, 0 p<0.05
+2026-07-13 14:26:44,433 INFO indep interaction_cong_minus_conf
+2026-07-13 14:26:44,886 INFO interaction_cong_minus_conf: thr=1.989, 0 clusters, 0 p<0.05
+2026-07-13 14:26:45,067 INFO 1samp MDD fbpos_vs_fbneg n=46
+2026-07-13 14:26:45,292 INFO MDD_fbpos_vs_fbneg: thr=2.014, 0 clusters, 0 p<0.05
+2026-07-13 14:26:45,395 INFO 1samp HC fbpos_vs_fbneg n=39
+2026-07-13 14:28:19,274 INFO HC_fbpos_vs_fbneg: thr=2.024, 1028 clusters, 0 p<0.05
+2026-07-13 14:28:19,643 INFO 1samp fb_valence_main n=85
+2026-07-13 14:28:20,049 INFO fb_valence_main: thr=1.989, 0 clusters, 0 p<0.05
+2026-07-13 14:28:20,344 INFO indep group_main_fb
+2026-07-13 14:28:20,977 INFO group_main_fb: thr=1.989, 0 clusters, 0 p<0.05
+2026-07-13 14:28:21,189 INFO indep interaction_fbpos_minus_fbneg
+2026-07-13 14:28:21,670 INFO interaction_fbpos_minus_fbneg: thr=1.989, 0 clusters, 0 p<0.05
+2026-07-13 14:28:21,718 INFO done → F:\ZJF_HLG\results\feedback\tf\cluster
+2026-07-13 15:03:38,862 INFO TF cluster n_perm=5000 shape=(t=301,f=29,ch=60) quick=False
+2026-07-13 15:03:42,667 INFO adjacency space=(1740, 1740) nnz=14380
+2026-07-13 15:03:42,784 INFO 1samp MDD cong_vs_conf n=46
+2026-07-13 15:05:01,951 INFO MDD_cong_vs_conf: thr=2.014, 268 clusters, 0 p<0.05
+2026-07-13 15:05:02,088 INFO 1samp HC cong_vs_conf n=39
+2026-07-13 15:06:07,541 INFO HC_cong_vs_conf: thr=2.024, 240 clusters, 0 p<0.05
+2026-07-13 15:06:07,943 INFO 1samp congruency_main n=85
+2026-07-13 15:07:54,800 INFO congruency_main: thr=1.989, 271 clusters, 0 p<0.05
+2026-07-13 15:07:55,136 INFO indep group_main_cong
+2026-07-13 15:09:32,589 INFO group_main_cong: thr=1.989, 213 clusters, 0 p<0.05
+2026-07-13 15:09:32,821 INFO indep interaction_cong_minus_conf
+2026-07-13 15:11:04,180 INFO interaction_cong_minus_conf: thr=1.989, 219 clusters, 0 p<0.05
+2026-07-13 15:11:04,365 INFO 1samp MDD fbpos_vs_fbneg n=46
+2026-07-13 15:12:11,392 INFO MDD_fbpos_vs_fbneg: thr=2.014, 282 clusters, 0 p<0.05
+2026-07-13 15:12:11,521 INFO 1samp HC fbpos_vs_fbneg n=39
+2026-07-13 15:13:12,701 INFO HC_fbpos_vs_fbneg: thr=2.024, 256 clusters, 0 p<0.05
+2026-07-13 15:13:13,006 INFO 1samp fb_valence_main n=85
+2026-07-13 15:14:51,605 INFO fb_valence_main: thr=1.989, 277 clusters, 0 p<0.05
+2026-07-13 15:14:51,914 INFO indep group_main_fb
+2026-07-13 15:16:20,614 INFO group_main_fb: thr=1.989, 213 clusters, 0 p<0.05
+2026-07-13 15:16:20,834 INFO indep interaction_fbpos_minus_fbneg
+2026-07-13 15:17:55,086 INFO interaction_fbpos_minus_fbneg: thr=1.989, 275 clusters, 0 p<0.05
+2026-07-13 15:17:55,129 INFO done → F:\ZJF_HLG\results\feedback\tf\cluster

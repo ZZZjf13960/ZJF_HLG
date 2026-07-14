@@ -6,7 +6,11 @@ from pathlib import Path
 
 import numpy as np
 
-from config.paths import MARK_EXP_NEG, MARK_EXP_POS
+from config.paths import (
+    FEEDBACK_MARKERS,
+    MARK_EXP_NEG,
+    MARK_EXP_POS,
+)
 from utils.erp import event_keys_for_marker
 
 TFR_METHODS = ("morlet", "multitaper")
@@ -158,6 +162,26 @@ def subject_tf_condition(
 
 
 COND_MARKERS = {"pos": MARK_EXP_POS, "neg": MARK_EXP_NEG}
+
+FB_COND_MARKERS = {
+    "c188": FEEDBACK_MARKERS[0],
+    "c189": FEEDBACK_MARKERS[1],
+    "c198": FEEDBACK_MARKERS[2],
+    "c199": FEEDBACK_MARKERS[3],
+}
+
+
+def fold_feedback_tf_power(conds: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+    """Fold four marker powers into cong/conf and fb_pos/fb_neg.
+
+    Each value shaped (n_subj, n_ch, n_freq, n_time).
+    """
+    return {
+        "cong": 0.5 * (conds["c188"] + conds["c199"]),
+        "conf": 0.5 * (conds["c189"] + conds["c198"]),
+        "fb_pos": 0.5 * (conds["c188"] + conds["c198"]),
+        "fb_neg": 0.5 * (conds["c189"] + conds["c199"]),
+    }
 
 
 def load_subject_avg(avg_dir: Path, group: str, cond: str):

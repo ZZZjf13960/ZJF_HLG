@@ -113,6 +113,7 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
             "trial_number": work["trial_number"].astype(int),
             "choice": work["face1.RESP"].astype(str),
             "rt_ms": work["face1.RT"].astype(int),
+            "other_resp": work["other_resp"].astype(str),
             "gender": work["gender"].astype(int),
             "unpleasantness": [_map_rating(v) for v in work["pleasantness1.RESP"]],
         }

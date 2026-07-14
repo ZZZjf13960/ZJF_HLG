@@ -40,10 +40,10 @@ def _parse_args():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--quick", action="store_true", help="2 subj/group, 50 perms")
     p.add_argument("--k", type=int, default=4)
-    p.add_argument("--n-pseudo", type=int, default=50)
+    p.add_argument("--n-pseudo", type=int, default=100)
     p.add_argument("--n-splits", type=int, default=5)
     p.add_argument("--min-trials", type=int, default=10)
-    p.add_argument("--n-jobs", type=int, default=1)
+    p.add_argument("--n-jobs", type=int, default=20)
     p.add_argument("--n-perm", type=int, default=N_PERM)
     return p.parse_args()
 

@@ -36,7 +36,7 @@ def run_subject_decoding(
     pos: np.ndarray,
     neg: np.ndarray,
     k: int = 4,
-    n_pseudo: int = 50,
+    n_pseudo: int = 100,
     n_splits: int = 5,
     seed: int = 42,
     n_jobs: int = 15,

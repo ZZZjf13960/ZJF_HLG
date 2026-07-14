@@ -1,0 +1,43 @@
+2026-07-13 15:49:07,816 INFO Rated trials only  (7931 → 2140 trials)
+2026-07-13 15:49:07,995 INFO Subjects=103 (MDD=54 HC=49)  pingouin=0.6.0
+2026-07-13 15:49:07,995 INFO group: F(1, 101.0)=3.840  p=0.05281  np2=0.037  n.s.
+2026-07-13 15:49:07,996 INFO congruent: F(1, 101.0)=28.703  p=5.329e-07  np2=0.221  *
+2026-07-13 15:49:07,996 INFO Interaction: F(1, 101.0)=2.907  p=0.09126  np2=0.028  n.s.
+2026-07-13 15:49:07,996 INFO Wrote unpleasant_subject_means.csv | unpleasant_anova.csv | unpleasant_descriptives.csv
+2026-07-13 15:52:59,930 INFO Rated trials only  (7931 → 2140 trials)
+2026-07-13 15:52:59,937 INFO Filter: in_eeg_feedback only  (2140 → 1792 trials)
+2026-07-13 15:53:00,336 INFO Subjects=86 (MDD=46 HC=40)  pingouin=0.6.0
+2026-07-13 15:53:00,873 INFO group: F(1, 84.0)=3.924  p=0.05087  np2=0.045  n.s.
+2026-07-13 15:53:00,874 INFO congruent: F(1, 84.0)=26.546  p=1.677e-06  np2=0.240  *
+2026-07-13 15:53:00,880 INFO Interaction: F(1, 84.0)=2.921  p=0.09111  np2=0.034  n.s.
+2026-07-13 15:53:00,888 INFO Wrote unpleasant_subject_means.csv | unpleasant_anova.csv | unpleasant_descriptives.csv
+2026-07-13 17:49:40,142 INFO Rated trials only  (7931 → 2140 trials)
+2026-07-13 17:49:40,145 INFO Dropped 6 subjects missing ≥1 condition: HC216, HC255, MDD007, MDD033, MDD034, MDD064
+2026-07-13 17:49:40,229 INFO Subjects=97 (MDD=50 HC=47)  pingouin=0.6.0
+2026-07-13 17:49:40,229 INFO group: F(1, 95.0)=2.656  p=0.1064  np2=0.027  n.s.
+2026-07-13 17:49:40,230 INFO condition: F(2, 190.0)=31.706  p=1.312e-12  np2=0.250  *
+2026-07-13 17:49:40,230 INFO Interaction: F(2, 190.0)=0.561  p=0.5713  np2=0.006  n.s.
+2026-07-13 17:49:40,230 INFO Wrote unpleasant_subject_means.csv | unpleasant_anova.csv | unpleasant_descriptives.csv
+2026-07-13 17:53:28,711 INFO Rated trials only  (7931 → 2140 trials)
+2026-07-13 17:53:28,714 INFO Dropped 12 subjects missing ≥1 cell: HC216, HC219, HC237, HC250, HC255, MDD007, MDD033, MDD034, MDD035, MDD064, MDD075, MDD094
+2026-07-13 17:53:28,892 INFO Subjects=91 (MDD=47 HC=44)  design=Group×Choice×Congruency
+2026-07-13 17:53:28,892 INFO group: F(1, 267)=3.057  p=0.08152  np2=0.011  n.s.
+2026-07-13 17:53:28,892 INFO choice: F(1, 267)=15.043  p=0.0001324  np2=0.053  *
+2026-07-13 17:53:28,892 INFO congruent: F(1, 267)=0.135  p=0.7131  np2=0.001  n.s.
+2026-07-13 17:53:28,892 INFO group_x_choice: F(1, 267)=0.005  p=0.9418  np2=0.000  n.s.
+2026-07-13 17:53:28,892 INFO group_x_congruent: F(1, 267)=0.945  p=0.3319  np2=0.004  n.s.
+2026-07-13 17:53:28,892 INFO choice_x_congruent: F(1, 267)=18.564  p=2.312e-05  np2=0.065  *
+2026-07-13 17:53:28,892 INFO group_x_choice_x_congruent: F(1, 267)=0.010  p=0.9211  np2=0.000  n.s.
+2026-07-13 17:53:28,892 INFO Wrote unpleasant_subject_means.csv | unpleasant_anova.csv | unpleasant_descriptives.csv
+2026-07-14 10:07:07,065 INFO Rated trials only  (7931 → 2140 trials)
+2026-07-14 10:07:07,066 INFO Filter: in_eeg_feedback only  (2140 → 1792 trials)
+2026-07-14 10:07:07,072 INFO Dropped 10 subjects missing ≥1 cell: HC216, HC219, HC237, HC250, MDD007, MDD033, MDD035, MDD064, MDD075, MDD094
+2026-07-14 10:07:07,456 INFO Subjects=76 (MDD=40 HC=36)  design=Group×Choice×Congruency
+2026-07-14 10:07:07,456 INFO group: F(1, 222)=2.530  p=0.1131  np2=0.011  n.s.
+2026-07-14 10:07:07,456 INFO choice: F(1, 222)=18.047  p=3.172e-05  np2=0.075  *
+2026-07-14 10:07:07,457 INFO congruent: F(1, 222)=0.039  p=0.8432  np2=0.000  n.s.
+2026-07-14 10:07:07,457 INFO group_x_choice: F(1, 222)=0.239  p=0.6251  np2=0.001  n.s.
+2026-07-14 10:07:07,457 INFO group_x_congruent: F(1, 222)=0.724  p=0.3958  np2=0.003  n.s.
+2026-07-14 10:07:07,457 INFO choice_x_congruent: F(1, 222)=18.971  p=2.027e-05  np2=0.079  *
+2026-07-14 10:07:07,457 INFO group_x_choice_x_congruent: F(1, 222)=0.074  p=0.7854  np2=0.000  n.s.
+2026-07-14 10:07:07,457 INFO Wrote unpleasant_subject_means.csv | unpleasant_anova.csv | unpleasant_descriptives.csv
