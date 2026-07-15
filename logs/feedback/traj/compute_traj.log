@@ -1,0 +1,212 @@
+2026-07-14 14:43:34,597 INFO params contrast=cong_vs_conf prep={'baseline': (-0.2, 0.0), 'sfreq': 200.0, 'tmin': -0.2, 'tmax': 2.5, 'min_trials': 10} n_perm=50 quick=True
+2026-07-14 14:43:34,597 INFO MDD: 2 files
+2026-07-14 14:43:39,052 INFO MDD MDD001 n_cong=29 n_conf=39 mean_d=6.240
+2026-07-14 14:43:40,621 WARNING MDD003: drop last epoch 48 -> 47
+2026-07-14 14:43:41,237 INFO MDD MDD003 n_cong=24 n_conf=23 mean_d=4.416
+2026-07-14 14:43:41,244 INFO MDD kept 2 skipped 0
+2026-07-14 14:43:41,245 INFO HC: 2 files
+2026-07-14 14:43:44,643 INFO HC HC202 n_cong=33 n_conf=46 mean_d=7.732
+2026-07-14 14:43:48,060 INFO HC HC204 n_cong=31 n_conf=48 mean_d=6.715
+2026-07-14 14:43:48,079 INFO HC kept 2 skipped 0
+2026-07-14 14:44:13,055 INFO params contrast=cong_vs_conf prep={'baseline': (-0.2, 0.0), 'sfreq': 200.0, 'tmin': -0.2, 'tmax': 2.5, 'min_trials': 10} n_perm=5000 quick=False
+2026-07-14 14:44:13,056 INFO MDD: 46 files
+2026-07-14 14:44:15,365 INFO MDD MDD001 n_cong=29 n_conf=39 mean_d=6.240
+2026-07-14 14:44:15,680 WARNING MDD003: drop last epoch 48 -> 47
+2026-07-14 14:44:16,323 INFO MDD MDD003 n_cong=24 n_conf=23 mean_d=4.416
+2026-07-14 14:44:19,428 INFO MDD MDD005 n_cong=40 n_conf=31 mean_d=11.450
+2026-07-14 14:44:21,788 INFO MDD MDD007 n_cong=27 n_conf=26 mean_d=7.718
+2026-07-14 14:44:25,029 INFO MDD MDD011 n_cong=34 n_conf=41 mean_d=12.731
+2026-07-14 14:44:27,774 INFO MDD MDD012 n_cong=29 n_conf=30 mean_d=8.777
+2026-07-14 14:44:31,358 INFO MDD MDD015 n_cong=42 n_conf=37 mean_d=12.605
+2026-07-14 14:44:34,930 INFO MDD MDD016 n_cong=43 n_conf=37 mean_d=8.177
+2026-07-14 14:44:38,035 INFO MDD MDD020 n_cong=33 n_conf=34 mean_d=10.257
+2026-07-14 14:44:40,832 INFO MDD MDD021 n_cong=30 n_conf=29 mean_d=7.800
+2026-07-14 14:44:43,784 INFO MDD MDD022 n_cong=24 n_conf=40 mean_d=10.341
+2026-07-14 14:44:47,178 INFO MDD MDD025 n_cong=39 n_conf=35 mean_d=4.019
+2026-07-14 14:44:50,569 INFO MDD MDD026 n_cong=32 n_conf=40 mean_d=8.734
+2026-07-14 14:44:53,896 INFO MDD MDD027 n_cong=33 n_conf=39 mean_d=8.458
+2026-07-14 14:44:57,692 INFO MDD MDD030 n_cong=45 n_conf=37 mean_d=8.851
+2026-07-14 14:45:00,545 INFO MDD MDD032 n_cong=24 n_conf=36 mean_d=9.599
+2026-07-14 14:45:03,076 INFO MDD MDD033 n_cong=25 n_conf=29 mean_d=9.630
+2026-07-14 14:45:04,114 INFO MDD MDD035 n_cong=11 n_conf=12 mean_d=8.981
+2026-07-14 14:45:07,362 INFO MDD MDD037 n_cong=34 n_conf=38 mean_d=8.052
+2026-07-14 14:45:10,640 INFO MDD MDD038 n_cong=34 n_conf=36 mean_d=7.736
+2026-07-14 14:45:14,315 INFO MDD MDD043 n_cong=36 n_conf=43 mean_d=9.599
+2026-07-14 14:45:15,993 INFO MDD MDD046 n_cong=18 n_conf=18 mean_d=11.119
+2026-07-14 14:45:19,496 INFO MDD MDD047 n_cong=38 n_conf=41 mean_d=7.325
+2026-07-14 14:45:22,998 INFO MDD MDD050 n_cong=38 n_conf=39 mean_d=13.144
+2026-07-14 14:45:25,906 INFO MDD MDD054 n_cong=37 n_conf=26 mean_d=8.964
+2026-07-14 14:45:27,701 INFO MDD MDD056 n_cong=17 n_conf=21 mean_d=8.498
+2026-07-14 14:45:30,635 INFO MDD MDD059 n_cong=34 n_conf=29 mean_d=7.642
+2026-07-14 14:45:33,936 INFO MDD MDD062 n_cong=39 n_conf=32 mean_d=9.592
+2026-07-14 14:45:37,623 INFO MDD MDD063 n_cong=45 n_conf=36 mean_d=10.625
+2026-07-14 14:45:40,744 INFO MDD MDD064 n_cong=31 n_conf=37 mean_d=9.710
+2026-07-14 14:45:43,980 INFO MDD MDD066 n_cong=33 n_conf=35 mean_d=11.961
+2026-07-14 14:45:47,219 INFO MDD MDD067 n_cong=36 n_conf=37 mean_d=5.301
+2026-07-14 14:45:50,307 INFO MDD MDD068 n_cong=38 n_conf=34 mean_d=8.207
+2026-07-14 14:45:52,378 INFO MDD MDD071 n_cong=22 n_conf=23 mean_d=10.215
+2026-07-14 14:45:55,731 INFO MDD MDD075 n_cong=36 n_conf=42 mean_d=10.638
+2026-07-14 14:45:59,074 INFO MDD MDD077 n_cong=35 n_conf=40 mean_d=9.693
+2026-07-14 14:46:02,240 INFO MDD MDD078 n_cong=28 n_conf=42 mean_d=8.186
+2026-07-14 14:46:06,151 INFO MDD MDD079 n_cong=44 n_conf=40 mean_d=5.603
+2026-07-14 14:46:07,363 INFO MDD skip MDD080 (missing/sparse cong or conf)
+2026-07-14 14:46:10,932 INFO MDD MDD083 n_cong=47 n_conf=32 mean_d=7.850
+2026-07-14 14:46:14,896 INFO MDD MDD084 n_cong=41 n_conf=42 mean_d=7.229
+2026-07-14 14:46:18,274 INFO MDD MDD087 n_cong=40 n_conf=33 mean_d=7.277
+2026-07-14 14:46:20,653 INFO MDD MDD088 n_cong=21 n_conf=31 mean_d=10.578
+2026-07-14 14:46:24,296 INFO MDD MDD093 n_cong=38 n_conf=38 mean_d=9.502
+2026-07-14 14:46:28,157 INFO MDD MDD094 n_cong=38 n_conf=40 mean_d=6.419
+2026-07-14 14:46:31,750 INFO MDD MDD095 n_cong=43 n_conf=35 mean_d=9.399
+2026-07-14 14:46:31,775 INFO MDD kept 45 skipped 1
+2026-07-14 14:46:31,775 INFO HC: 40 files
+2026-07-14 14:46:34,647 INFO HC HC202 n_cong=33 n_conf=46 mean_d=7.732
+2026-07-14 14:46:38,224 INFO HC HC204 n_cong=31 n_conf=48 mean_d=6.715
+2026-07-14 14:46:41,630 INFO HC HC205 n_cong=31 n_conf=44 mean_d=10.721
+2026-07-14 14:46:45,287 INFO HC HC207 n_cong=42 n_conf=39 mean_d=6.944
+2026-07-14 14:46:48,784 INFO HC HC210 n_cong=35 n_conf=41 mean_d=6.861
+2026-07-14 14:46:52,195 INFO HC HC211 n_cong=33 n_conf=36 mean_d=6.737
+2026-07-14 14:46:55,912 INFO HC HC212 n_cong=37 n_conf=43 mean_d=7.944
+2026-07-14 14:46:59,506 INFO HC HC213 n_cong=39 n_conf=36 mean_d=8.991
+2026-07-14 14:47:03,164 INFO HC HC214 n_cong=43 n_conf=38 mean_d=6.113
+2026-07-14 14:47:06,728 INFO HC HC215 n_cong=39 n_conf=36 mean_d=4.568
+2026-07-14 14:47:10,230 INFO HC HC216 n_cong=35 n_conf=40 mean_d=12.593
+2026-07-14 14:47:13,766 INFO HC HC217 n_cong=40 n_conf=41 mean_d=9.805
+2026-07-14 14:47:16,881 INFO HC HC219 n_cong=39 n_conf=32 mean_d=13.235
+2026-07-14 14:47:20,703 INFO HC HC220 n_cong=42 n_conf=36 mean_d=8.821
+2026-07-14 14:47:24,107 INFO HC HC221 n_cong=42 n_conf=40 mean_d=7.354
+2026-07-14 14:47:27,380 INFO HC HC222 n_cong=40 n_conf=33 mean_d=9.988
+2026-07-14 14:47:30,405 INFO HC HC223 n_cong=33 n_conf=33 mean_d=8.947
+2026-07-14 14:47:34,878 INFO HC HC224 n_cong=38 n_conf=35 mean_d=10.876
+2026-07-14 14:47:38,589 INFO HC HC225 n_cong=34 n_conf=36 mean_d=6.048
+2026-07-14 14:47:41,697 INFO HC HC226 n_cong=33 n_conf=31 mean_d=10.181
+2026-07-14 14:47:45,370 INFO HC HC227 n_cong=30 n_conf=44 mean_d=8.229
+2026-07-14 14:47:49,264 INFO HC HC228 n_cong=40 n_conf=42 mean_d=9.804
+2026-07-14 14:47:52,600 INFO HC HC229 n_cong=31 n_conf=31 mean_d=11.953
+2026-07-14 14:47:56,317 INFO HC HC230 n_cong=41 n_conf=37 mean_d=8.121
+2026-07-14 14:47:59,491 INFO HC HC232 n_cong=23 n_conf=39 mean_d=8.228
+2026-07-14 14:48:02,286 INFO HC HC235 n_cong=28 n_conf=29 mean_d=10.733
+2026-07-14 14:48:06,094 INFO HC HC236 n_cong=36 n_conf=36 mean_d=10.179
+2026-07-14 14:48:09,256 INFO HC HC237 n_cong=31 n_conf=29 mean_d=11.745
+2026-07-14 14:48:12,590 INFO HC HC238 n_cong=33 n_conf=36 mean_d=9.442
+2026-07-14 14:48:16,494 INFO HC HC239 n_cong=47 n_conf=31 mean_d=7.416
+2026-07-14 14:48:20,295 INFO HC HC240 n_cong=46 n_conf=36 mean_d=8.768
+2026-07-14 14:48:24,527 INFO HC HC241 n_cong=34 n_conf=41 mean_d=7.610
+2026-07-14 14:48:28,746 INFO HC HC242 n_cong=41 n_conf=42 mean_d=6.245
+2026-07-14 14:48:32,607 INFO HC HC244 n_cong=39 n_conf=38 mean_d=8.308
+2026-07-14 14:48:36,885 INFO HC HC245 n_cong=46 n_conf=35 mean_d=7.509
+2026-07-14 14:48:39,582 INFO HC skip HC250 (missing/sparse cong or conf)
+2026-07-14 14:48:43,305 INFO HC HC252 n_cong=40 n_conf=30 mean_d=11.877
+2026-07-14 14:48:46,585 INFO HC HC256 n_cong=26 n_conf=31 mean_d=9.749
+2026-07-14 14:48:50,587 INFO HC HC257 n_cong=51 n_conf=28 mean_d=8.333
+2026-07-14 14:48:53,584 INFO HC HC261 n_cong=26 n_conf=30 mean_d=6.957
+2026-07-14 14:48:53,601 INFO HC kept 39 skipped 1
+2026-07-14 14:49:21,480 INFO params contrast=cong_vs_conf prep={'baseline': (-0.2, 0.0), 'sfreq': 200.0, 'tmin': -0.2, 'tmax': 2.5, 'min_trials': 10} n_perm=50 quick=True
+2026-07-14 14:49:21,481 INFO MDD: 2 files
+2026-07-14 14:49:26,650 INFO MDD MDD001 n_cong=29 n_conf=39 mean_d=6.240
+2026-07-14 14:49:28,174 WARNING MDD003: drop last epoch 48 -> 47
+2026-07-14 14:49:28,834 INFO MDD MDD003 n_cong=24 n_conf=23 mean_d=4.416
+2026-07-14 14:49:28,841 INFO MDD kept 2 skipped 0
+2026-07-14 14:49:28,842 INFO HC: 2 files
+2026-07-14 14:49:32,209 INFO HC HC202 n_cong=33 n_conf=46 mean_d=7.732
+2026-07-14 14:49:35,499 INFO HC HC204 n_cong=31 n_conf=48 mean_d=6.715
+2026-07-14 14:49:35,508 INFO HC kept 2 skipped 0
+2026-07-14 15:00:39,065 INFO params contrast=cong_vs_conf prep={'baseline': (-0.2, 0.0), 'sfreq': 200.0, 'tmin': -0.2, 'tmax': 2.5, 'min_trials': 10} n_perm=5000 quick=False
+2026-07-14 15:00:39,066 INFO MDD: 46 files
+2026-07-14 15:00:41,701 INFO MDD MDD001 n_cong=29 n_conf=39 mean_d=6.240
+2026-07-14 15:00:42,001 WARNING MDD003: drop last epoch 48 -> 47
+2026-07-14 15:00:42,632 INFO MDD MDD003 n_cong=24 n_conf=23 mean_d=4.416
+2026-07-14 15:00:45,637 INFO MDD MDD005 n_cong=40 n_conf=31 mean_d=11.450
+2026-07-14 15:00:47,889 INFO MDD MDD007 n_cong=27 n_conf=26 mean_d=7.718
+2026-07-14 15:00:51,194 INFO MDD MDD011 n_cong=34 n_conf=41 mean_d=12.731
+2026-07-14 15:00:53,841 INFO MDD MDD012 n_cong=29 n_conf=30 mean_d=8.777
+2026-07-14 15:00:57,374 INFO MDD MDD015 n_cong=42 n_conf=37 mean_d=12.605
+2026-07-14 15:01:01,043 INFO MDD MDD016 n_cong=43 n_conf=37 mean_d=8.177
+2026-07-14 15:01:04,117 INFO MDD MDD020 n_cong=33 n_conf=34 mean_d=10.257
+2026-07-14 15:01:06,800 INFO MDD MDD021 n_cong=30 n_conf=29 mean_d=7.800
+2026-07-14 15:01:09,761 INFO MDD MDD022 n_cong=24 n_conf=40 mean_d=10.341
+2026-07-14 15:01:13,265 INFO MDD MDD025 n_cong=39 n_conf=35 mean_d=4.019
+2026-07-14 15:01:16,595 INFO MDD MDD026 n_cong=32 n_conf=40 mean_d=8.734
+2026-07-14 15:01:19,808 INFO MDD MDD027 n_cong=33 n_conf=39 mean_d=8.458
+2026-07-14 15:01:23,465 INFO MDD MDD030 n_cong=45 n_conf=37 mean_d=8.851
+2026-07-14 15:01:26,271 INFO MDD MDD032 n_cong=24 n_conf=36 mean_d=9.599
+2026-07-14 15:01:28,645 INFO MDD MDD033 n_cong=25 n_conf=29 mean_d=9.630
+2026-07-14 15:01:29,625 INFO MDD MDD035 n_cong=11 n_conf=12 mean_d=8.981
+2026-07-14 15:01:32,926 INFO MDD MDD037 n_cong=34 n_conf=38 mean_d=8.052
+2026-07-14 15:01:36,136 INFO MDD MDD038 n_cong=34 n_conf=36 mean_d=7.736
+2026-07-14 15:01:39,780 INFO MDD MDD043 n_cong=36 n_conf=43 mean_d=9.599
+2026-07-14 15:01:41,329 INFO MDD MDD046 n_cong=18 n_conf=18 mean_d=11.119
+2026-07-14 15:01:44,916 INFO MDD MDD047 n_cong=38 n_conf=41 mean_d=7.325
+2026-07-14 15:01:48,298 INFO MDD MDD050 n_cong=38 n_conf=39 mean_d=13.144
+2026-07-14 15:01:51,107 INFO MDD MDD054 n_cong=37 n_conf=26 mean_d=8.964
+2026-07-14 15:01:52,787 INFO MDD MDD056 n_cong=17 n_conf=21 mean_d=8.498
+2026-07-14 15:01:55,650 INFO MDD MDD059 n_cong=34 n_conf=29 mean_d=7.642
+2026-07-14 15:01:58,805 INFO MDD MDD062 n_cong=39 n_conf=32 mean_d=9.592
+2026-07-14 15:02:02,424 INFO MDD MDD063 n_cong=45 n_conf=36 mean_d=10.625
+2026-07-14 15:02:05,468 INFO MDD MDD064 n_cong=31 n_conf=37 mean_d=9.710
+2026-07-14 15:02:08,520 INFO MDD MDD066 n_cong=33 n_conf=35 mean_d=11.961
+2026-07-14 15:02:11,806 INFO MDD MDD067 n_cong=36 n_conf=37 mean_d=5.301
+2026-07-14 15:02:14,927 INFO MDD MDD068 n_cong=38 n_conf=34 mean_d=8.207
+2026-07-14 15:02:16,878 INFO MDD MDD071 n_cong=22 n_conf=23 mean_d=10.215
+2026-07-14 15:02:20,246 INFO MDD MDD075 n_cong=36 n_conf=42 mean_d=10.638
+2026-07-14 15:02:23,573 INFO MDD MDD077 n_cong=35 n_conf=40 mean_d=9.693
+2026-07-14 15:02:27,554 INFO MDD MDD078 n_cong=28 n_conf=42 mean_d=8.186
+2026-07-14 15:02:32,069 INFO MDD MDD079 n_cong=44 n_conf=40 mean_d=5.603
+2026-07-14 15:02:34,040 INFO MDD skip MDD080 (missing/sparse cong or conf)
+2026-07-14 15:02:37,577 INFO MDD MDD083 n_cong=47 n_conf=32 mean_d=7.850
+2026-07-14 15:02:41,622 INFO MDD MDD084 n_cong=41 n_conf=42 mean_d=7.229
+2026-07-14 15:02:45,116 INFO MDD MDD087 n_cong=40 n_conf=33 mean_d=7.277
+2026-07-14 15:02:48,081 INFO MDD MDD088 n_cong=21 n_conf=31 mean_d=10.578
+2026-07-14 15:02:52,817 INFO MDD MDD093 n_cong=38 n_conf=38 mean_d=9.502
+2026-07-14 15:02:57,184 INFO MDD MDD094 n_cong=38 n_conf=40 mean_d=6.419
+2026-07-14 15:03:01,348 INFO MDD MDD095 n_cong=43 n_conf=35 mean_d=9.399
+2026-07-14 15:03:01,364 INFO MDD kept 45 skipped 1
+2026-07-14 15:03:01,365 INFO HC: 40 files
+2026-07-14 15:03:02,570 INFO HC HC202 n_cong=33 n_conf=46 mean_d=7.732
+2026-07-14 15:03:03,780 INFO HC HC204 n_cong=31 n_conf=48 mean_d=6.715
+2026-07-14 15:03:06,975 INFO HC HC205 n_cong=31 n_conf=44 mean_d=10.721
+2026-07-14 15:03:11,087 INFO HC HC207 n_cong=42 n_conf=39 mean_d=6.944
+2026-07-14 15:03:14,559 INFO HC HC210 n_cong=35 n_conf=41 mean_d=6.861
+2026-07-14 15:03:17,544 INFO HC HC211 n_cong=33 n_conf=36 mean_d=6.737
+2026-07-14 15:03:20,985 INFO HC HC212 n_cong=37 n_conf=43 mean_d=7.944
+2026-07-14 15:03:24,444 INFO HC HC213 n_cong=39 n_conf=36 mean_d=8.991
+2026-07-14 15:03:27,905 INFO HC HC214 n_cong=43 n_conf=38 mean_d=6.113
+2026-07-14 15:03:31,135 INFO HC HC215 n_cong=39 n_conf=36 mean_d=4.568
+2026-07-14 15:03:35,116 INFO HC HC216 n_cong=35 n_conf=40 mean_d=12.593
+2026-07-14 15:03:38,859 INFO HC HC217 n_cong=40 n_conf=41 mean_d=9.805
+2026-07-14 15:03:41,921 INFO HC HC219 n_cong=39 n_conf=32 mean_d=13.235
+2026-07-14 15:03:45,248 INFO HC HC220 n_cong=42 n_conf=36 mean_d=8.821
+2026-07-14 15:03:48,904 INFO HC HC221 n_cong=42 n_conf=40 mean_d=7.354
+2026-07-14 15:03:53,141 INFO HC HC222 n_cong=40 n_conf=33 mean_d=9.988
+2026-07-14 15:03:57,085 INFO HC HC223 n_cong=33 n_conf=33 mean_d=8.947
+2026-07-14 15:04:00,919 INFO HC HC224 n_cong=38 n_conf=35 mean_d=10.876
+2026-07-14 15:04:05,016 INFO HC HC225 n_cong=34 n_conf=36 mean_d=6.048
+2026-07-14 15:04:08,032 INFO HC HC226 n_cong=33 n_conf=31 mean_d=10.181
+2026-07-14 15:04:11,335 INFO HC HC227 n_cong=30 n_conf=44 mean_d=8.229
+2026-07-14 15:04:14,923 INFO HC HC228 n_cong=40 n_conf=42 mean_d=9.804
+2026-07-14 15:04:17,647 INFO HC HC229 n_cong=31 n_conf=31 mean_d=11.953
+2026-07-14 15:04:21,263 INFO HC HC230 n_cong=41 n_conf=37 mean_d=8.121
+2026-07-14 15:04:24,297 INFO HC HC232 n_cong=23 n_conf=39 mean_d=8.228
+2026-07-14 15:04:27,564 INFO HC HC235 n_cong=28 n_conf=29 mean_d=10.733
+2026-07-14 15:04:31,057 INFO HC HC236 n_cong=36 n_conf=36 mean_d=10.179
+2026-07-14 15:04:33,693 INFO HC HC237 n_cong=31 n_conf=29 mean_d=11.745
+2026-07-14 15:04:37,157 INFO HC HC238 n_cong=33 n_conf=36 mean_d=9.442
+2026-07-14 15:04:40,569 INFO HC HC239 n_cong=47 n_conf=31 mean_d=7.416
+2026-07-14 15:04:44,404 INFO HC HC240 n_cong=46 n_conf=36 mean_d=8.768
+2026-07-14 15:04:47,635 INFO HC HC241 n_cong=34 n_conf=41 mean_d=7.610
+2026-07-14 15:04:51,826 INFO HC HC242 n_cong=41 n_conf=42 mean_d=6.245
+2026-07-14 15:04:55,267 INFO HC HC244 n_cong=39 n_conf=38 mean_d=8.308
+2026-07-14 15:04:58,832 INFO HC HC245 n_cong=46 n_conf=35 mean_d=7.509
+2026-07-14 15:05:01,372 INFO HC skip HC250 (missing/sparse cong or conf)
+2026-07-14 15:05:04,901 INFO HC HC252 n_cong=40 n_conf=30 mean_d=11.877
+2026-07-14 15:05:07,837 INFO HC HC256 n_cong=26 n_conf=31 mean_d=9.749
+2026-07-14 15:05:11,862 INFO HC HC257 n_cong=51 n_conf=28 mean_d=8.333
+2026-07-14 15:05:14,468 INFO HC HC261 n_cong=26 n_conf=30 mean_d=6.957
+2026-07-14 15:05:14,476 INFO HC kept 39 skipped 1
+2026-07-14 15:05:14,658 INFO PCA explained variance: [0.6903 0.0756]
+2026-07-14 15:05:14,921 INFO cluster 1samp MDD d vs baseline n=45
+2026-07-14 15:05:15,797 INFO MDD d vs base: thr=1.680, 3 clusters, 1 p<0.05
+2026-07-14 15:05:15,798 INFO cluster 1samp HC d vs baseline n=39
+2026-07-14 15:05:16,659 INFO HC d vs base: thr=1.686, 3 clusters, 1 p<0.05
+2026-07-14 15:05:16,659 INFO cluster indep group d MDD vs HC
+2026-07-14 15:05:17,698 INFO group_d: thr=1.989, 7 clusters, 0 p<0.05
+2026-07-14 15:05:17,698 INFO done -> F:\ZJF_HLG\results\feedback\traj

@@ -1,0 +1,124 @@
+2026-07-14 10:43:48,233 INFO params prep={'baseline': (-0.2, 0.0), 'sfreq': 200.0, 'tmin': -0.2, 'tmax': 2.5, 'min_trials': 10} decode={'k': 4, 'n_pseudo': 100, 'n_splits': 5, 'seed': 42, 'n_jobs': 20} n_perm=50 quick=True
+2026-07-14 10:43:48,233 INFO MDD: 2 files
+2026-07-14 10:43:58,534 INFO MDD MDD001 n_pos=49 n_neg=22 mean_sep=-0.195
+2026-07-14 10:44:02,691 INFO MDD MDD003 n_pos=14 n_neg=43 mean_sep=0.018
+2026-07-14 10:44:02,705 INFO MDD kept 2 skipped 0
+2026-07-14 10:44:02,705 INFO HC: 2 files
+2026-07-14 10:44:07,465 INFO HC HC202 n_pos=34 n_neg=45 mean_sep=0.406
+2026-07-14 10:44:11,932 INFO HC HC204 n_pos=30 n_neg=40 mean_sep=0.561
+2026-07-14 10:44:11,958 INFO HC kept 2 skipped 0
+2026-07-14 10:44:11,969 INFO cluster 1samp MDD sep vs 0 n=2
+2026-07-14 10:44:12,020 INFO MDD sep vs 0: thr=6.314, 9 clusters, 0 p<0.05
+2026-07-14 10:44:12,020 INFO cluster 1samp HC sep vs 0 n=2
+2026-07-14 10:44:12,065 INFO HC sep vs 0: thr=6.314, 18 clusters, 0 p<0.05
+2026-07-14 10:44:12,065 INFO cluster indep group sep MDD vs HC
+2026-07-14 10:44:12,112 INFO group_sep: thr=4.303, 13 clusters, 0 p<0.05
+2026-07-14 10:44:12,112 INFO cluster indep group ev_pos MDD vs HC
+2026-07-14 10:44:12,161 INFO group_ev_pos: thr=4.303, 2 clusters, 0 p<0.05
+2026-07-14 10:44:12,161 INFO cluster indep group ev_neg MDD vs HC
+2026-07-14 10:44:12,206 INFO group_ev_neg: thr=4.303, 1 clusters, 0 p<0.05
+2026-07-14 10:44:12,206 INFO done → F:\ZJF_HLG\results\expectation\evidence
+2026-07-14 10:46:58,592 INFO params prep={'baseline': (-0.2, 0.0), 'sfreq': 200.0, 'tmin': -0.2, 'tmax': 2.5, 'min_trials': 10} decode={'k': 4, 'n_pseudo': 100, 'n_splits': 5, 'seed': 42, 'n_jobs': 20} n_perm=5000 quick=False
+2026-07-14 10:46:58,592 INFO MDD: 48 files
+2026-07-14 10:47:06,996 INFO MDD MDD001 n_pos=49 n_neg=22 mean_sep=-0.195
+2026-07-14 10:47:09,338 INFO MDD MDD003 n_pos=14 n_neg=43 mean_sep=0.018
+2026-07-14 10:47:13,969 INFO MDD MDD005 n_pos=40 n_neg=35 mean_sep=-0.509
+2026-07-14 10:47:15,894 INFO MDD skip MDD007 (missing/sparse trials)
+2026-07-14 10:47:20,543 INFO MDD MDD011 n_pos=68 n_neg=13 mean_sep=-1.670
+2026-07-14 10:47:24,257 INFO MDD MDD012 n_pos=32 n_neg=28 mean_sep=-2.217
+2026-07-14 10:47:28,989 INFO MDD MDD016 n_pos=50 n_neg=28 mean_sep=0.342
+2026-07-14 10:47:33,347 INFO MDD MDD017 n_pos=55 n_neg=15 mean_sep=1.339
+2026-07-14 10:47:37,630 INFO MDD MDD020 n_pos=55 n_neg=15 mean_sep=1.880
+2026-07-14 10:47:41,819 INFO MDD MDD021 n_pos=33 n_neg=31 mean_sep=0.632
+2026-07-14 10:47:45,706 INFO MDD MDD022 n_pos=49 n_neg=26 mean_sep=-1.363
+2026-07-14 10:47:50,495 INFO MDD MDD025 n_pos=36 n_neg=43 mean_sep=1.193
+2026-07-14 10:47:55,094 INFO MDD MDD026 n_pos=26 n_neg=44 mean_sep=-0.319
+2026-07-14 10:47:58,002 INFO MDD skip MDD027 (missing/sparse trials)
+2026-07-14 10:48:02,847 INFO MDD MDD030 n_pos=47 n_neg=36 mean_sep=-0.395
+2026-07-14 10:48:07,199 INFO MDD MDD032 n_pos=31 n_neg=33 mean_sep=-0.698
+2026-07-14 10:48:11,079 INFO MDD MDD033 n_pos=21 n_neg=45 mean_sep=-2.094
+2026-07-14 10:48:15,234 INFO MDD skip MDD034 (missing/sparse trials)
+2026-07-14 10:48:16,121 INFO MDD skip MDD035 (missing/sparse trials)
+2026-07-14 10:48:19,055 INFO MDD skip MDD037 (missing/sparse trials)
+2026-07-14 10:48:23,739 INFO MDD MDD038 n_pos=38 n_neg=36 mean_sep=1.230
+2026-07-14 10:48:29,317 INFO MDD MDD043 n_pos=19 n_neg=59 mean_sep=1.248
+2026-07-14 10:48:33,574 INFO MDD MDD046 n_pos=26 n_neg=36 mean_sep=-1.565
+2026-07-14 10:48:38,494 INFO MDD MDD047 n_pos=43 n_neg=37 mean_sep=0.950
+2026-07-14 10:48:43,160 INFO MDD MDD050 n_pos=26 n_neg=62 mean_sep=-1.465
+2026-07-14 10:48:47,147 INFO MDD MDD054 n_pos=18 n_neg=48 mean_sep=-2.586
+2026-07-14 10:48:49,626 INFO MDD skip MDD056 (missing/sparse trials)
+2026-07-14 10:48:53,874 INFO MDD MDD059 n_pos=25 n_neg=35 mean_sep=0.202
+2026-07-14 10:48:58,090 INFO MDD MDD062 n_pos=37 n_neg=36 mean_sep=0.275
+2026-07-14 10:49:02,768 INFO MDD MDD063 n_pos=67 n_neg=26 mean_sep=-2.369
+2026-07-14 10:49:07,051 INFO MDD MDD064 n_pos=57 n_neg=14 mean_sep=-0.113
+2026-07-14 10:49:11,070 INFO MDD MDD066 n_pos=17 n_neg=55 mean_sep=-0.326
+2026-07-14 10:49:16,077 INFO MDD MDD067 n_pos=26 n_neg=46 mean_sep=-0.413
+2026-07-14 10:49:21,271 INFO MDD MDD068 n_pos=53 n_neg=20 mean_sep=1.888
+2026-07-14 10:49:23,548 INFO MDD skip MDD070 (missing/sparse trials)
+2026-07-14 10:49:28,112 INFO MDD MDD071 n_pos=31 n_neg=46 mean_sep=-1.935
+2026-07-14 10:49:31,170 INFO MDD skip MDD075 (missing/sparse trials)
+2026-07-14 10:49:35,624 INFO MDD MDD077 n_pos=48 n_neg=28 mean_sep=1.134
+2026-07-14 10:49:40,581 INFO MDD MDD078 n_pos=30 n_neg=41 mean_sep=-0.420
+2026-07-14 10:49:45,623 INFO MDD MDD079 n_pos=57 n_neg=27 mean_sep=-0.566
+2026-07-14 10:49:46,561 INFO MDD skip MDD080 (missing/sparse trials)
+2026-07-14 10:49:52,268 INFO MDD MDD083 n_pos=40 n_neg=38 mean_sep=1.006
+2026-07-14 10:49:57,005 INFO MDD MDD084 n_pos=36 n_neg=46 mean_sep=0.568
+2026-07-14 10:50:01,388 INFO MDD MDD087 n_pos=38 n_neg=36 mean_sep=0.877
+2026-07-14 10:50:05,226 INFO MDD MDD088 n_pos=31 n_neg=26 mean_sep=1.966
+2026-07-14 10:50:10,080 INFO MDD MDD093 n_pos=67 n_neg=12 mean_sep=-0.810
+2026-07-14 10:50:12,875 INFO MDD skip MDD094 (missing/sparse trials)
+2026-07-14 10:50:16,520 INFO MDD skip MDD095 (missing/sparse trials)
+2026-07-14 10:50:16,545 INFO MDD kept 37 skipped 11
+2026-07-14 10:50:16,546 INFO HC: 40 files
+2026-07-14 10:50:19,022 INFO HC HC202 n_pos=34 n_neg=45 mean_sep=0.406
+2026-07-14 10:50:21,502 INFO HC HC204 n_pos=30 n_neg=40 mean_sep=0.561
+2026-07-14 10:50:25,342 INFO HC HC205 n_pos=47 n_neg=47 mean_sep=-1.296
+2026-07-14 10:50:29,941 INFO HC HC207 n_pos=56 n_neg=21 mean_sep=-0.101
+2026-07-14 10:50:34,620 INFO HC HC210 n_pos=64 n_neg=14 mean_sep=-0.302
+2026-07-14 10:50:38,679 INFO HC HC211 n_pos=35 n_neg=31 mean_sep=-0.663
+2026-07-14 10:50:44,155 INFO HC HC212 n_pos=37 n_neg=42 mean_sep=0.641
+2026-07-14 10:50:48,437 INFO HC HC213 n_pos=56 n_neg=17 mean_sep=0.730
+2026-07-14 10:50:52,989 INFO HC HC214 n_pos=46 n_neg=32 mean_sep=1.341
+2026-07-14 10:50:57,586 INFO HC HC215 n_pos=62 n_neg=16 mean_sep=1.824
+2026-07-14 10:51:01,374 INFO HC skip HC216 (missing/sparse trials)
+2026-07-14 10:51:05,975 INFO HC HC217 n_pos=60 n_neg=21 mean_sep=1.110
+2026-07-14 10:51:10,453 INFO HC HC219 n_pos=52 n_neg=11 mean_sep=0.449
+2026-07-14 10:51:14,979 INFO HC HC220 n_pos=37 n_neg=39 mean_sep=-0.284
+2026-07-14 10:51:18,446 INFO HC skip HC221 (missing/sparse trials)
+2026-07-14 10:51:23,406 INFO HC HC222 n_pos=48 n_neg=24 mean_sep=-2.200
+2026-07-14 10:51:28,079 INFO HC HC223 n_pos=25 n_neg=43 mean_sep=-0.788
+2026-07-14 10:51:32,378 INFO HC HC224 n_pos=22 n_neg=54 mean_sep=-1.582
+2026-07-14 10:51:37,073 INFO HC HC225 n_pos=51 n_neg=31 mean_sep=-2.437
+2026-07-14 10:51:41,932 INFO HC HC226 n_pos=36 n_neg=26 mean_sep=-0.888
+2026-07-14 10:51:46,338 INFO HC HC227 n_pos=32 n_neg=42 mean_sep=2.247
+2026-07-14 10:51:51,067 INFO HC HC228 n_pos=28 n_neg=54 mean_sep=1.052
+2026-07-14 10:51:54,904 INFO HC HC229 n_pos=35 n_neg=23 mean_sep=-0.435
+2026-07-14 10:51:59,165 INFO HC HC230 n_pos=44 n_neg=33 mean_sep=1.812
+2026-07-14 10:52:03,586 INFO HC HC232 n_pos=45 n_neg=18 mean_sep=-1.288
+2026-07-14 10:52:07,226 INFO HC HC235 n_pos=14 n_neg=40 mean_sep=0.546
+2026-07-14 10:52:11,781 INFO HC HC236 n_pos=46 n_neg=27 mean_sep=0.280
+2026-07-14 10:52:16,606 INFO HC HC237 n_pos=62 n_neg=18 mean_sep=-0.325
+2026-07-14 10:52:21,731 INFO HC HC238 n_pos=53 n_neg=13 mean_sep=0.925
+2026-07-14 10:52:26,773 INFO HC HC239 n_pos=50 n_neg=29 mean_sep=0.141
+2026-07-14 10:52:29,892 INFO HC skip HC240 (missing/sparse trials)
+2026-07-14 10:52:34,482 INFO HC HC241 n_pos=51 n_neg=27 mean_sep=1.062
+2026-07-14 10:52:39,042 INFO HC HC242 n_pos=69 n_neg=12 mean_sep=0.478
+2026-07-14 10:52:43,508 INFO HC HC244 n_pos=30 n_neg=42 mean_sep=-1.508
+2026-07-14 10:52:48,239 INFO HC HC245 n_pos=25 n_neg=56 mean_sep=0.009
+2026-07-14 10:52:50,324 INFO HC skip HC250 (missing/sparse trials)
+2026-07-14 10:52:54,288 INFO HC HC252 n_pos=49 n_neg=11 mean_sep=2.163
+2026-07-14 10:52:58,583 INFO HC HC253 n_pos=22 n_neg=48 mean_sep=-0.821
+2026-07-14 10:53:02,225 INFO HC HC256 n_pos=28 n_neg=27 mean_sep=-1.928
+2026-07-14 10:53:06,853 INFO HC HC257 n_pos=46 n_neg=33 mean_sep=0.439
+2026-07-14 10:53:06,880 INFO HC kept 36 skipped 4
+2026-07-14 10:53:06,920 INFO cluster 1samp MDD sep vs 0 n=37
+2026-07-14 10:53:06,962 INFO MDD sep vs 0: thr=1.688, 0 clusters, 0 p<0.05
+2026-07-14 10:53:06,962 INFO cluster 1samp HC sep vs 0 n=36
+2026-07-14 10:53:07,823 INFO HC sep vs 0: thr=1.690, 3 clusters, 0 p<0.05
+2026-07-14 10:53:07,824 INFO cluster indep group sep MDD vs HC
+2026-07-14 10:53:08,864 INFO group_sep: thr=1.994, 7 clusters, 0 p<0.05
+2026-07-14 10:53:08,864 INFO cluster indep group ev_pos MDD vs HC
+2026-07-14 10:53:09,701 INFO group_ev_pos: thr=1.994, 2 clusters, 0 p<0.05
+2026-07-14 10:53:09,701 INFO cluster indep group ev_neg MDD vs HC
+2026-07-14 10:53:10,638 INFO group_ev_neg: thr=1.994, 2 clusters, 0 p<0.05
+2026-07-14 10:53:10,638 INFO done → F:\ZJF_HLG\results\expectation\evidence

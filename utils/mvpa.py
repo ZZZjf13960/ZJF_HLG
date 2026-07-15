@@ -91,6 +91,76 @@ def run_subject_decoding(
     return np.mean(fold_scores, axis=0)
 
 
+def run_subject_evidence(
+    pos: np.ndarray,
+    neg: np.ndarray,
+    k: int = 4,
+    n_pseudo: int = 100,
+    n_splits: int = 5,
+    seed: int = 42,
+    n_jobs: int = 15,
+) -> dict[str, np.ndarray]:
+    """Trial-wise CV → out-of-fold decision values on raw hold-out trials.
+
+    Train on bootstrap pseudo-trials per fold; score raw test trials with
+    ``decision_function``. Returns per-subject evidence curves:
+
+    - ``ev_pos``: mean DV on positive trials (n_times,)
+    - ``ev_neg``: mean DV on negative trials (n_times,)
+    - ``sep``: ev_pos - ev_neg (n_times,)
+    """
+    from mne.decoding import SlidingEstimator
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import StratifiedKFold
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    X_all = np.concatenate([pos, neg], axis=0)
+    y_all = np.concatenate(
+        [np.ones(pos.shape[0], dtype=np.int64), np.zeros(neg.shape[0], dtype=np.int64)]
+    )
+    n_times = X_all.shape[2]
+    dv_all = np.full((X_all.shape[0], n_times), np.nan, dtype=np.float64)
+
+    n_min = int(min(pos.shape[0], neg.shape[0]))
+    n_splits = min(n_splits, n_min)
+    if n_splits < 2:
+        raise ValueError(f"Need >=2 trials/class for CV; got pos={pos.shape[0]} neg={neg.shape[0]}")
+
+    cv = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+    for fold_i, (tr, te) in enumerate(cv.split(X_all, y_all)):
+        rng = np.random.default_rng(seed + fold_i + 1)
+        y_tr = y_all[tr]
+        pos_tr, neg_tr = X_all[tr][y_tr == 1], X_all[tr][y_tr == 0]
+        if min(len(pos_tr), len(neg_tr)) < 1:
+            continue
+        Xp_tr = bootstrap_pseudo_trials(pos_tr, k=k, n_pseudo=n_pseudo, rng=rng)
+        Xn_tr = bootstrap_pseudo_trials(neg_tr, k=k, n_pseudo=n_pseudo, rng=rng)
+        X_train = np.concatenate([Xp_tr, Xn_tr], axis=0)
+        y_bal = np.concatenate(
+            [np.ones(n_pseudo, dtype=np.int64), np.zeros(n_pseudo, dtype=np.int64)]
+        )
+        clf = make_pipeline(
+            StandardScaler(),
+            LogisticRegression(solver="liblinear", max_iter=1000),
+        )
+        sliding = SlidingEstimator(clf, n_jobs=n_jobs, verbose=False)
+        sliding.fit(X_train, y_bal)
+        dv_te = np.asarray(sliding.decision_function(X_all[te]), dtype=np.float64)
+        if dv_te.ndim == 1:
+            dv_te = dv_te[:, np.newaxis]
+        dv_all[te] = dv_te
+
+    if np.isnan(dv_all).any():
+        raise RuntimeError("Incomplete out-of-fold decision values for subject")
+
+    pos_mask = y_all == 1
+    neg_mask = y_all == 0
+    ev_pos = dv_all[pos_mask].mean(axis=0)
+    ev_neg = dv_all[neg_mask].mean(axis=0)
+    return {"ev_pos": ev_pos, "ev_neg": ev_neg, "sep": ev_pos - ev_neg}
+
+
 def _t_threshold(df: int, alpha: float = 0.05, tail: int = 0) -> float:
     from scipy import stats
 
