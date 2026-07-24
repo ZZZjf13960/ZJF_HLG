@@ -98,6 +98,44 @@ def subject_single_trial_data(
     return out
 
 
+def subject_feedback_valence_trials(
+    epochs,
+    markers: tuple[int, int, int, int] = FEEDBACK_MARKERS,
+    baseline: tuple[float, float] = (-0.2, 0.0),
+    sfreq: float = 200.0,
+    tmin: float = -0.2,
+    tmax: float = 2.5,
+    min_trials: int = 10,
+) -> dict[str, np.ndarray] | None:
+    """Pool feedback markers into fb_pos (188+198) vs fb_neg (189+199) trials."""
+    epochs = prepare_epochs(epochs, baseline=baseline, sfreq=sfreq, tmin=tmin, tmax=tmax)
+    by_mk: dict[str, np.ndarray] = {}
+    for lab, mk in zip(FB_COND_KEYS, markers):
+        keys = event_keys_for_marker(epochs.event_id, mk)
+        if not keys:
+            return None
+        picked = epochs[keys]
+        if len(picked) == 0:
+            return None
+        by_mk[lab] = picked.get_data(copy=False)
+    pos = np.concatenate([by_mk["c188"], by_mk["c198"]], axis=0)
+    neg = np.concatenate([by_mk["c189"], by_mk["c199"]], axis=0)
+    if pos.shape[0] < min_trials or neg.shape[0] < min_trials:
+        return None
+    return {
+        "pos": pos,
+        "neg": neg,
+        "times": epochs.times.copy(),
+        "ch_names": list(epochs.ch_names),
+        "n_pos": np.array(pos.shape[0]),
+        "n_neg": np.array(neg.shape[0]),
+        "n_c188": np.array(by_mk["c188"].shape[0]),
+        "n_c189": np.array(by_mk["c189"].shape[0]),
+        "n_c198": np.array(by_mk["c198"].shape[0]),
+        "n_c199": np.array(by_mk["c199"].shape[0]),
+    }
+
+
 def subject_feedback_congruency_trials(
     epochs,
     markers: tuple[int, int, int, int] = FEEDBACK_MARKERS,
